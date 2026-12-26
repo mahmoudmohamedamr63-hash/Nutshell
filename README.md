@@ -1,4 +1,4 @@
-# Nutshell — Frontend Architecture & Portfolio Documentation
+# Nutshell pro — Frontend Architecture & Portfolio Documentation
 
 Nutshell Pro is a Grade 10 & 11 STEM learning platform and educator console built with **Next.js 14 (App Router)**, **React 18**, **TypeScript**, and **Tailwind CSS**.
 
