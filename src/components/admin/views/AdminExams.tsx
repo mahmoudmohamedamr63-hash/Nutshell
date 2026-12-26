@@ -202,41 +202,34 @@ function ExamForm({ me, showToast, onNavigate, initial, onClose }: ExamFormProps
 
   const bank = useApiData<BankQuestion[]>(subjectId ? `/admin/question-bank?subject=${subjectId}` : null);
   useEffect(() => {
-  if (!initial || !bank.data) return;
+    if (!initial || !bank.data) return;
 
-  const firstSelected = bank.data.find((q) =>
-    initial.questionIds.includes(q.id)
-  );
+    const firstSelected = bank.data.find((q) => initial.questionIds.includes(q.id));
 
-  if (!firstSelected) return;
+    if (!firstSelected) return;
 
-  const lo = firstSelected.lo.replace(/\s+/g, "").toUpperCase();
+    const lo = firstSelected.lo.replace(/\s+/g, "").toUpperCase();
 
-  if (lo.startsWith("LO2.")) {
-    setGrade("11");
-  } else if (lo.startsWith("LO1.")) {
-    setGrade("10");
-  }
-}, [initial, bank.data]);
+    if (lo.startsWith("LO2.")) {
+      setGrade("11");
+    } else if (lo.startsWith("LO1.")) {
+      setGrade("10");
+    }
+  }, [initial, bank.data]);
   const isEditing = Boolean(initial);
 
   const query = search.trim().toLowerCase();
 
-const visible = (bank.data ?? []).filter((q) => {
-  const normalizedLO = q.lo.replace(/\s+/g, "").toUpperCase();
+  const visible = (bank.data ?? []).filter((q) => {
+    const normalizedLO = q.lo.replace(/\s+/g, "").toUpperCase();
 
-  const matchesGrade =
-    grade === "10"
-      ? /^LO1\.\d+(\.\d+)*$/.test(normalizedLO)
-      : /^LO2\.\d+(\.\d+)*$/.test(normalizedLO);
+    const matchesGrade =
+      grade === "10" ? /^LO1\.\d+(\.\d+)*$/.test(normalizedLO) : /^LO2\.\d+(\.\d+)*$/.test(normalizedLO);
 
-  const matchesSearch =
-    !query ||
-    q.prompt.toLowerCase().includes(query) ||
-    q.lo.toLowerCase().includes(query);
+    const matchesSearch = !query || q.prompt.toLowerCase().includes(query) || q.lo.toLowerCase().includes(query);
 
-  return matchesGrade && matchesSearch;
-});
+    return matchesGrade && matchesSearch;
+  });
 
   function changeSubject(next: number) {
     setSubjectId(next);
@@ -333,125 +326,117 @@ const visible = (bank.data ?? []).filter((q) => {
       />
 
       <form onSubmit={handleSave} className="panel-card mb-8 rounded-xl p-6 sm:p-8" noValidate>
-        
-<div className="grid gap-5 sm:grid-cols-2">
-  <div>
-    <label htmlFor="exam-subject" className="field-label">
-      Subject
-    </label>
-    <select
-      id="exam-subject"
-      value={subjectId}
-      onChange={(event) => changeSubject(Number(event.target.value))}
-      className="field-input"
-    >
-      {me.subjects.map((s) => (
-        <option key={s.id} value={s.id}>
-          {s.name}
-        </option>
-      ))}
-    </select>
-    {selected.length > 0 && !isEditing && (
-      <p className="field-hint">
-        Changing the subject clears the questions you picked.
-      </p>
-    )}
-  </div>
+        <div className="grid gap-5 sm:grid-cols-2">
+          <div>
+            <label htmlFor="exam-subject" className="field-label">
+              Subject
+            </label>
+            <select
+              id="exam-subject"
+              value={subjectId}
+              onChange={(event) => changeSubject(Number(event.target.value))}
+              className="field-input"
+            >
+              {me.subjects.map((s) => (
+                <option key={s.id} value={s.id}>
+                  {s.name}
+                </option>
+              ))}
+            </select>
+            {selected.length > 0 && !isEditing && (
+              <p className="field-hint">Changing the subject clears the questions you picked.</p>
+            )}
+          </div>
 
-  <div>
-    <label htmlFor="exam-grade" className="field-label">
-      Student Grade
-    </label>
-    <select
-      id="exam-grade"
-      value={grade}
-      onChange={(event) => {
-        setGrade(event.target.value as "10" | "11");
-        setSelected([]);
-      }}
-      className="field-input"
-    >
-      <option value="10">Grade 10</option>
-      <option value="11">Grade 11</option>
-    </select>
-  </div>
+          <div>
+            <label htmlFor="exam-grade" className="field-label">
+              Student Grade
+            </label>
+            <select
+              id="exam-grade"
+              value={grade}
+              onChange={(event) => {
+                setGrade(event.target.value as "10" | "11");
+                setSelected([]);
+              }}
+              className="field-input"
+            >
+              <option value="10">Grade 10</option>
+              <option value="11">Grade 11</option>
+            </select>
+          </div>
 
-  <div>
-    <span className="field-label">Type</span>
-    <SegmentedControl
-      options={KIND_OPTIONS}
-      value={kind}
-      onChange={setKind}
-      label="Exam type"
-    />
-  </div>
+          <div>
+            <span className="field-label">Type</span>
+            <SegmentedControl options={KIND_OPTIONS} value={kind} onChange={setKind} label="Exam type" />
+          </div>
 
-  <div>
-    <label htmlFor="exam-title" className="field-label">
-      Title
-    </label>
-    <input
-      id="exam-title"
-      type="text"
-      placeholder="e.g. Physics Midterm"
-      value={title}
-      onChange={(event) => setTitle(event.target.value)}
-      aria-invalid={invalid.has("title") || undefined}
-      aria-describedby={invalid.has("title") ? "exam-title-error" : undefined}
-      className={cn("field-input", invalid.has("title") && "invalid")}
-    />
-    <p id="exam-title-error" className="field-error">
-      Give the exam a title.
-    </p>
-  </div>
+          <div>
+            <label htmlFor="exam-title" className="field-label">
+              Title
+            </label>
+            <input
+              id="exam-title"
+              type="text"
+              placeholder="e.g. Physics Midterm"
+              value={title}
+              onChange={(event) => setTitle(event.target.value)}
+              aria-invalid={invalid.has("title") || undefined}
+              aria-describedby={invalid.has("title") ? "exam-title-error" : undefined}
+              className={cn("field-input", invalid.has("title") && "invalid")}
+            />
+            <p id="exam-title-error" className="field-error">
+              Give the exam a title.
+            </p>
+          </div>
 
-  <div>
-    <label htmlFor="exam-minutes" className="field-label">
-      Time limit (minutes)
-    </label>
-    <input
-      id="exam-minutes"
-      type="number"
-      inputMode="numeric"
-      min={5}
-      max={300}
-      value={minutes}
-      onChange={(event) => setMinutes(event.target.value)}
-      aria-invalid={invalid.has("minutes") || undefined}
-      aria-describedby={invalid.has("minutes") ? "exam-minutes-error" : undefined}
-      className={cn("field-input", invalid.has("minutes") && "invalid")}
-    />
-    <p id="exam-minutes-error" className="field-error">
-      Use a number between 5 and 300.
-    </p>
-  </div>
+          <div>
+            <label htmlFor="exam-minutes" className="field-label">
+              Time limit (minutes)
+            </label>
+            <input
+              id="exam-minutes"
+              type="number"
+              inputMode="numeric"
+              min={5}
+              max={300}
+              value={minutes}
+              onChange={(event) => setMinutes(event.target.value)}
+              aria-invalid={invalid.has("minutes") || undefined}
+              aria-describedby={invalid.has("minutes") ? "exam-minutes-error" : undefined}
+              className={cn("field-input", invalid.has("minutes") && "invalid")}
+            />
+            <p id="exam-minutes-error" className="field-error">
+              Use a number between 5 and 300.
+            </p>
+          </div>
 
-  <div className="sm:col-span-2">
-    <label htmlFor="exam-description" className="field-label">
-      Description <span className="text-paperDim">(optional)</span>
-    </label>
-    <input
-      id="exam-description"
-      type="text"
-      placeholder="What the exam covers"
-      value={description}
-      onChange={(event) => setDescription(event.target.value)}
-      className="field-input"
-    />
-  </div>
+          <div className="sm:col-span-2">
+            <label htmlFor="exam-description" className="field-label">
+              Description <span className="text-paperDim">(optional)</span>
+            </label>
+            <input
+              id="exam-description"
+              type="text"
+              placeholder="What the exam covers"
+              value={description}
+              onChange={(event) => setDescription(event.target.value)}
+              className="field-input"
+            />
+          </div>
 
-  <div className="sm:col-span-2">
-    <label className="inline-flex cursor-pointer items-center gap-3 text-sm text-ink">
-      <input
-        type="checkbox"
-        checked={published}
-        onChange={(e) => setPublished(e.target.checked)}
-        className="h-4 w-4 accent-brand"
-      />
-      Published and available in student Assessments
-    </label>
-  </div>
-</div>    
+          <div className="sm:col-span-2">
+            <label className="inline-flex cursor-pointer items-center gap-3 text-sm text-ink">
+              <input
+                type="checkbox"
+                checked={published}
+                onChange={(e) => setPublished(e.target.checked)}
+                className="h-4 w-4 accent-brand"
+              />
+              Published and available in student Assessments
+            </label>
+          </div>
+        </div>
 
         <div className="mt-8 border-t border-borderSubtle pt-7">
           <div className="mb-3 flex flex-wrap items-end justify-between gap-3">

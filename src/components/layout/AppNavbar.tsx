@@ -68,7 +68,9 @@ export function AppNavbar() {
                 aria-current={isActive(link.href) ? "page" : undefined}
                 className={cn(
                   "rounded-lg px-3.5 py-2 text-sm transition-colors",
-                  isActive(link.href) ? "bg-panelSoft font-medium text-ink" : "text-inkMuted hover:bg-inkRaised hover:text-brand"
+                  isActive(link.href)
+                    ? "bg-panelSoft font-medium text-ink"
+                    : "text-inkMuted hover:bg-inkRaised hover:text-brand"
                 )}
               >
                 {link.label}

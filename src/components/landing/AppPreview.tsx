@@ -44,19 +44,13 @@ export function AppPreview() {
         {/* Editorial Header */}
         <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
           <div className="max-w-2xl">
-            <p className="text-2xs font-semibold uppercase tracking-[0.2em] text-brand">
-              Inside Nutshell
-            </p>
-            <h2
-              id="app-preview-title"
-              className="mt-2 font-serif text-headline font-semibold tracking-tight text-ink"
-            >
-              Built like a{" "}
-              <span className="italic font-normal text-brand">real study desk.</span>
+            <p className="text-2xs font-semibold uppercase tracking-[0.2em] text-brand">Inside Nutshell</p>
+            <h2 id="app-preview-title" className="mt-2 font-serif text-headline font-semibold tracking-tight text-ink">
+              Built like a <span className="font-normal italic text-brand">real study desk.</span>
             </h2>
             <p className="mt-3 text-body text-inkMuted">
-              Explore how lectures, derivations, canonical objectives, and timed assessments sit
-              together in one calm workspace.
+              Explore how lectures, derivations, canonical objectives, and timed assessments sit together in one calm
+              workspace.
             </p>
           </div>
 
@@ -64,7 +58,7 @@ export function AppPreview() {
           <div
             role="tablist"
             aria-label="Workspace preview modes"
-            className="inline-flex flex-wrap gap-1 rounded-xl border border-borderSubtle bg-surface p-1.5 shadow-xs"
+            className="shadow-xs inline-flex flex-wrap gap-1 rounded-xl border border-borderSubtle bg-surface p-1.5"
           >
             {TABS.map((item) => {
               const active = tab === item.id;
@@ -77,9 +71,7 @@ export function AppPreview() {
                   onClick={() => setTab(item.id)}
                   className={cn(
                     "rounded-lg px-3.5 py-2 text-xs font-medium transition-colors duration-150",
-                    active
-                      ? "bg-ink text-white"
-                      : "text-inkMuted hover:bg-blush hover:text-ink"
+                    active ? "bg-ink text-white" : "text-inkMuted hover:bg-blush hover:text-ink"
                   )}
                 >
                   <span className="mr-1.5 font-mono text-2xs opacity-70">{item.num}</span>
@@ -102,8 +94,9 @@ export function AppPreview() {
             <div className="rounded-md border border-borderSubtle bg-surface px-3 py-1 font-mono text-2xs text-paperDim">
               nutshell.edu.eg/{TABS.find((t) => t.id === tab)?.path}
             </div>
-            <span className="text-2xs font-medium text-paperDim tabular-nums">
-              {metrics.totalSubjects} subjects · <AnimatedNumber value={metrics.totalObjectives} suffix=" LOs" duration={1300} />
+            <span className="text-2xs font-medium tabular-nums text-paperDim">
+              {metrics.totalSubjects} subjects ·{" "}
+              <AnimatedNumber value={metrics.totalObjectives} suffix=" LOs" duration={1300} />
             </span>
           </div>
 
@@ -111,13 +104,9 @@ export function AppPreview() {
           {tab === "notebook" && (
             <div key="notebook" className="panel-enter grid lg:grid-cols-12">
               {/* Left Sidebar */}
-              <aside className="border-b border-borderSubtle bg-paper/60 p-6 lg:col-span-4 lg:border-r lg:border-b-0">
-                <p className="text-2xs font-semibold uppercase tracking-[0.16em] text-brand">
-                  Physics · Grade 11
-                </p>
-                <h3 className="mt-1 font-serif text-lg font-semibold text-ink">
-                  Rotational Mechanics
-                </h3>
+              <aside className="border-b border-borderSubtle bg-paper/60 p-6 lg:col-span-4 lg:border-b-0 lg:border-r">
+                <p className="text-2xs font-semibold uppercase tracking-[0.16em] text-brand">Physics · Grade 11</p>
+                <h3 className="mt-1 font-serif text-lg font-semibold text-ink">Rotational Mechanics</h3>
                 <ul className="mt-4 space-y-1.5 text-caption">
                   {[
                     { code: "LO 1.1", title: "Torque & Lever Arm", done: true },
@@ -130,7 +119,7 @@ export function AppPreview() {
                       className={cn(
                         "flex items-center justify-between rounded-lg px-3 py-2",
                         item.active
-                          ? "border border-brand/30 bg-surface font-medium text-ink shadow-xs"
+                          ? "shadow-xs border border-brand/30 bg-surface font-medium text-ink"
                           : "text-inkMuted"
                       )}
                     >
@@ -144,12 +133,8 @@ export function AppPreview() {
                 </ul>
 
                 <div className="mt-6 rounded-xl border border-borderSubtle bg-surface p-4">
-                  <p className="text-2xs font-semibold uppercase tracking-[0.14em] text-paperDim">
-                    Attached Reference
-                  </p>
-                  <p className="mt-1 text-xs font-medium text-ink">
-                    Rotational Dynamics Formula Sheet.pdf
-                  </p>
+                  <p className="text-2xs font-semibold uppercase tracking-[0.14em] text-paperDim">Attached Reference</p>
+                  <p className="mt-1 text-xs font-medium text-ink">Rotational Dynamics Formula Sheet.pdf</p>
                   <Link
                     href={`${ROUTES.subjects}/physics`}
                     className="mt-3 inline-flex items-center gap-1.5 text-xs font-semibold text-brand hover:underline"
@@ -175,36 +160,28 @@ export function AppPreview() {
                   Watch angular speed react to inertia
                 </h3>
                 <p className="mt-2 max-w-xl text-caption leading-relaxed text-inkMuted">
-                  Drag the rotational inertia slider below. Because net external torque is zero,
-                  halving <span className="font-serif italic text-ink">I</span> immediately doubles{" "}
+                  Drag the rotational inertia slider below. Because net external torque is zero, halving{" "}
+                  <span className="font-serif italic text-ink">I</span> immediately doubles{" "}
                   <span className="font-serif italic text-ink">ω</span>.
                 </p>
 
                 {/* Live Interactive Readout Box */}
                 <div className="mt-6 grid gap-4 sm:grid-cols-3">
                   <div className="rounded-xl border border-borderSubtle bg-surface p-4">
-                    <span className="text-2xs uppercase tracking-[0.12em] text-paperDim">
-                      Inertia (I)
-                    </span>
-                    <p className="mt-1 font-serif text-2xl font-semibold text-ink tabular-nums">
-                      {inertia.toFixed(2)}{" "}
-                      <span className="font-sans text-xs font-normal text-paperDim">kg·m²</span>
+                    <span className="text-2xs uppercase tracking-[0.12em] text-paperDim">Inertia (I)</span>
+                    <p className="mt-1 font-serif text-2xl font-semibold tabular-nums text-ink">
+                      {inertia.toFixed(2)} <span className="font-sans text-xs font-normal text-paperDim">kg·m²</span>
                     </p>
                   </div>
                   <div className="rounded-xl border border-brand/40 bg-surface p-4">
-                    <span className="text-2xs uppercase tracking-[0.12em] text-brand">
-                      Angular Speed (ω)
-                    </span>
-                    <p className="mt-1 font-serif text-2xl font-semibold text-brand tabular-nums">
-                      {omega.toFixed(1)}{" "}
-                      <span className="font-sans text-xs font-normal text-paperDim">rad/s</span>
+                    <span className="text-2xs uppercase tracking-[0.12em] text-brand">Angular Speed (ω)</span>
+                    <p className="mt-1 font-serif text-2xl font-semibold tabular-nums text-brand">
+                      {omega.toFixed(1)} <span className="font-sans text-xs font-normal text-paperDim">rad/s</span>
                     </p>
                   </div>
                   <div className="rounded-xl border border-borderSubtle bg-surface p-4">
-                    <span className="text-2xs uppercase tracking-[0.12em] text-paperDim">
-                      Momentum (L = Iω)
-                    </span>
-                    <p className="mt-1 font-serif text-2xl font-semibold text-sage tabular-nums">
+                    <span className="text-2xs uppercase tracking-[0.12em] text-paperDim">Momentum (L = Iω)</span>
+                    <p className="mt-1 font-serif text-2xl font-semibold tabular-nums text-sage">
                       {angularMomentum.toFixed(1)}{" "}
                       <span className="font-sans text-xs font-normal text-paperDim">kg·m²/s</span>
                     </p>
@@ -241,17 +218,12 @@ export function AppPreview() {
             <div key="curriculum" className="panel-enter bg-paper/40 p-6 sm:p-8">
               <div className="flex flex-wrap items-end justify-between gap-4 border-b border-borderSubtle pb-5">
                 <div>
-                  <p className="text-2xs font-semibold uppercase tracking-[0.16em] text-brand">
-                    Live Catalog
-                  </p>
+                  <p className="text-2xs font-semibold uppercase tracking-[0.16em] text-brand">Live Catalog</p>
                   <h3 className="mt-1 font-serif text-2xl font-semibold text-ink">
                     Every Grade 10 &amp; 11 STEM subject in one index
                   </h3>
                 </div>
-                <Link
-                  href={ROUTES.dashboard}
-                  className="btn-swiss-primary rounded-lg px-4 py-2 text-xs font-medium"
-                >
+                <Link href={ROUTES.dashboard} className="btn-swiss-primary rounded-lg px-4 py-2 text-xs font-medium">
                   Open student dashboard →
                 </Link>
               </div>
@@ -267,7 +239,7 @@ export function AppPreview() {
           {/* TAB 3: Timed Exam Studio */}
           {tab === "exams" && (
             <div key="exams" className="panel-enter bg-swiss-grid-sm p-6 sm:p-8">
-              <div className="mx-auto max-w-2xl rounded-xl border border-borderSubtle bg-surface p-6 shadow-xs">
+              <div className="shadow-xs mx-auto max-w-2xl rounded-xl border border-borderSubtle bg-surface p-6">
                 <div className="flex flex-wrap items-center justify-between gap-2 border-b border-borderSubtle pb-4">
                   <div>
                     <span className="text-2xs font-semibold uppercase tracking-[0.14em] text-brand">
@@ -283,9 +255,8 @@ export function AppPreview() {
                 </div>
 
                 <p className="mt-4 text-sm leading-relaxed text-ink">
-                  A uniform solid disk of rotational inertia I₀ spins freely at ω₀ = 6.0 rad/s. A
-                  second identical disk drops concentrically onto it without external torque. What
-                  is the final angular speed?
+                  A uniform solid disk of rotational inertia I₀ spins freely at ω₀ = 6.0 rad/s. A second identical disk
+                  drops concentrically onto it without external torque. What is the final angular speed?
                 </p>
 
                 <div className="mt-4 flex flex-wrap items-center gap-3">
@@ -319,9 +290,9 @@ export function AppPreview() {
         </div>
 
         {/* Clean Architectural 3-Column Hairline Ledger (Zero SaaS Pricing Cards) */}
-        <div className="mt-10 grid divide-y divide-borderSubtle border-t border-b border-borderSubtle sm:grid-cols-3 sm:divide-x sm:divide-y-0">
+        <div className="mt-10 grid divide-y divide-borderSubtle border-b border-t border-borderSubtle sm:grid-cols-3 sm:divide-x sm:divide-y-0">
           <div className="py-5 sm:pr-6">
-            <p className="font-serif text-2xl font-semibold text-ink tabular-nums">
+            <p className="font-serif text-2xl font-semibold tabular-nums text-ink">
               <AnimatedNumber value={metrics.avgConceptMinutes} prefix="~" suffix=" min" duration={1200} />
             </p>
             <p className="mt-1 text-caption text-inkMuted">
@@ -336,12 +307,12 @@ export function AppPreview() {
           </div>
 
           <div className="py-5 sm:px-6">
-            <p className="font-serif text-2xl font-semibold text-ink tabular-nums">
+            <p className="font-serif text-2xl font-semibold tabular-nums text-ink">
               <AnimatedNumber value={metrics.totalObjectives} suffix=" LOs" duration={1300} />
             </p>
             <p className="mt-1 text-caption text-inkMuted">
-              Canonical Egyptian STEM objectives organized across {metrics.totalSubjects} subjects
-              and weekly study streaks.
+              Canonical Egyptian STEM objectives organized across {metrics.totalSubjects} subjects and weekly study
+              streaks.
             </p>
             <Link
               href={ROUTES.dashboard}
@@ -352,7 +323,7 @@ export function AppPreview() {
           </div>
 
           <div className="py-5 sm:pl-6">
-            <p className="font-serif text-2xl font-semibold text-ink tabular-nums">
+            <p className="font-serif text-2xl font-semibold tabular-nums text-ink">
               <AnimatedNumber value={metrics.totalQuestions} suffix="+ items" duration={1400} />
             </p>
             <p className="mt-1 text-caption text-inkMuted">

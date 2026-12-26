@@ -77,7 +77,11 @@ export function normalizeVideoSource(rawUrl?: string | null): NormalizedVideoSou
       videoId = parsed.pathname.split("/").filter(Boolean)[0] ?? "";
     } else if (parsed.pathname === "/watch") {
       videoId = parsed.searchParams.get("v") ?? "";
-    } else if (parsed.pathname.startsWith("/embed/") || parsed.pathname.startsWith("/shorts/") || parsed.pathname.startsWith("/v/")) {
+    } else if (
+      parsed.pathname.startsWith("/embed/") ||
+      parsed.pathname.startsWith("/shorts/") ||
+      parsed.pathname.startsWith("/v/")
+    ) {
       videoId = parsed.pathname.split("/").filter(Boolean)[1] ?? "";
     }
 
@@ -136,8 +140,7 @@ export function normalizeVideoSource(rawUrl?: string | null): NormalizedVideoSou
     kind: "invalid",
     embedUrl: "",
     originalUrl: trimmed,
-    error:
-      "Unsupported video host or format. Provide a YouTube URL, a Vimeo URL, or a direct .mp4 / .webm video link.",
+    error: "Unsupported video host or format. Provide a YouTube URL, a Vimeo URL, or a direct .mp4 / .webm video link.",
   };
 }
 
@@ -194,9 +197,7 @@ export function VideoPlayer({ url, title, caption, durationLabel, className }: V
               <Icon name="video" size={6} />
             </div>
             <p className="mt-4 text-sm font-semibold text-ink">
-              {source.kind === "empty"
-                ? "Video lecture not attached to this concept yet"
-                : "Video source unavailable"}
+              {source.kind === "empty" ? "Video lecture not attached to this concept yet" : "Video source unavailable"}
             </p>
             <p className="mt-1.5 text-xs leading-relaxed text-paperDim">
               {source.kind === "invalid"

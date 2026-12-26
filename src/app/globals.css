@@ -82,7 +82,8 @@
 }
 
 @keyframes scroll-bob {
-  0%, 100% {
+  0%,
+  100% {
     transform: translateY(0);
   }
   50% {
@@ -91,7 +92,8 @@
 }
 
 @keyframes svg-float-gentle {
-  0%, 100% {
+  0%,
+  100% {
     transform: translate3d(0, 0, 0);
   }
   50% {
@@ -100,7 +102,8 @@
 }
 
 @keyframes svg-slide-incline {
-  0%, 100% {
+  0%,
+  100% {
     transform: translate3d(0, 0, 0);
   }
   45% {
@@ -121,7 +124,8 @@
 }
 
 @keyframes svg-pulse-subtle {
-  0%, 100% {
+  0%,
+  100% {
     opacity: 0.48;
   }
   50% {
@@ -205,7 +209,9 @@
   }
 
   .svg-trace-curve {
-    transition: stroke-width 240ms ease, opacity 240ms ease;
+    transition:
+      stroke-width 240ms ease,
+      opacity 240ms ease;
   }
 
   .group:hover .svg-trace-curve {
@@ -293,7 +299,7 @@
 
   /* Primary focal editorial card (featured lessons, exams, active blocks) */
   .card-dark {
-    @apply rounded-xl border border-borderSubtle border-t-2 border-t-brand bg-surface text-ink transition-colors duration-200;
+    @apply rounded-xl border border-t-2 border-borderSubtle border-t-brand bg-surface text-ink transition-colors duration-200;
     box-shadow: 0 1px 3px rgba(26, 17, 14, 0.04);
   }
 

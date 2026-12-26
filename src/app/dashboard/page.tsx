@@ -37,13 +37,9 @@ export default function DashboardPage() {
         <h1 className="font-serif text-3xl font-semibold tracking-tight text-ink lg:text-4xl">
           <Greeting name={user.firstName} />
         </h1>
-        {data && data.stats.streakDays > 0 && (
-          <Badge tone="brand">{data.stats.streakDays}-day streak</Badge>
-        )}
+        {data && data.stats.streakDays > 0 && <Badge tone="brand">{data.stats.streakDays}-day streak</Badge>}
       </div>
-      <p className="text-sm text-inkMuted">
-        Your study ledger — what you finished and where to pick up next.
-      </p>
+      <p className="text-sm text-inkMuted">Your study ledger — what you finished and where to pick up next.</p>
     </header>
   );
 
@@ -98,13 +94,9 @@ export default function DashboardPage() {
         className="grid grid-cols-2 divide-y divide-borderSubtle rounded-xl border border-borderSubtle bg-surface md:grid-cols-4 md:divide-x md:divide-y-0"
       >
         {statItems.map((stat, idx) => (
-          <Link
-            key={stat.label}
-            href={stat.href}
-            className="group block px-5 py-5 transition-colors hover:bg-blush/50"
-          >
+          <Link key={stat.label} href={stat.href} className="group block px-5 py-5 transition-colors hover:bg-blush/50">
             <p className="text-xs font-medium text-paperDim">{stat.label}</p>
-            <p className="mt-1.5 font-serif text-3xl font-semibold tracking-tight text-ink tabular-nums group-hover:text-brand">
+            <p className="mt-1.5 font-serif text-3xl font-semibold tabular-nums tracking-tight text-ink group-hover:text-brand">
               <AnimatedNumber value={stat.value} duration={1350} delay={idx * 70} immediate />
             </p>
           </Link>
@@ -122,20 +114,14 @@ export default function DashboardPage() {
           {next ? (
             <div className="my-auto flex flex-col items-start gap-6 sm:flex-row sm:items-center">
               <div className="bg-swiss-grid-sm flex h-28 w-full shrink-0 flex-col items-center justify-center rounded-xl border border-borderSubtle sm:w-44">
-                <span className="text-2xs font-semibold uppercase tracking-[0.14em] text-brand">
-                  {next.subject}
-                </span>
-                <span className="mt-1 font-serif text-3xl font-semibold tracking-tight text-ink tabular-nums">
+                <span className="text-2xs font-semibold uppercase tracking-[0.14em] text-brand">{next.subject}</span>
+                <span className="mt-1 font-serif text-3xl font-semibold tabular-nums tracking-tight text-ink">
                   {next.lo}
                 </span>
               </div>
               <div className="w-full flex-1">
-                <p className="text-2xs font-semibold uppercase tracking-[0.16em] text-paperDim">
-                  Up next
-                </p>
-                <h3 className="mt-1 mb-5 font-serif text-2xl font-semibold text-ink">
-                  {next.title}
-                </h3>
+                <p className="text-2xs font-semibold uppercase tracking-[0.16em] text-paperDim">Up next</p>
+                <h3 className="mb-5 mt-1 font-serif text-2xl font-semibold text-ink">{next.title}</h3>
                 <ButtonLink href={next.href} variant="primary" size="sm">
                   {stats.conceptsCompleted > 0 ? "Resume concept" : "Start learning"}
                   <Icon name="arrowRight" size={3.5} />
@@ -162,13 +148,9 @@ export default function DashboardPage() {
           style={{ backgroundColor: "#1A110E" }}
         >
           <div>
-            <p className="text-2xs font-semibold uppercase tracking-[0.18em] text-[#E0A364]">
-              Weekly Rhythm
-            </p>
+            <p className="text-2xs font-semibold uppercase tracking-[0.18em] text-[#E0A364]">Weekly Rhythm</p>
             <h2 className="mt-1 font-serif text-xl font-semibold text-[#FBF6EE]">This week</h2>
-            <p className="mt-1 text-xs text-[#C7B9AD]">
-              Concepts completed over the last 7 days.
-            </p>
+            <p className="mt-1 text-xs text-[#C7B9AD]">Concepts completed over the last 7 days.</p>
           </div>
 
           <div className="my-6">
@@ -176,9 +158,7 @@ export default function DashboardPage() {
               <span className="font-serif text-5xl font-semibold tracking-tight text-[#FBF6EE]">
                 <AnimatedNumber value={stats.weekCount} duration={1350} immediate />
               </span>
-              <span className="text-sm text-[#D8CBC0]">
-                {stats.weekCount === 1 ? "concept" : "concepts"}
-              </span>
+              <span className="text-sm text-[#D8CBC0]">{stats.weekCount === 1 ? "concept" : "concepts"}</span>
             </div>
 
             <div role="img" aria-label={`Concepts completed each day: ${weekLabel}`}>
@@ -190,11 +170,7 @@ export default function DashboardPage() {
                       "flex-1 rounded-sm transition-all duration-300",
                       d.count === 0 ? "h-1 bg-[#FBF6EE]/15" : "bg-[#E0A364]"
                     )}
-                    style={
-                      d.count === 0
-                        ? undefined
-                        : { height: `${Math.max(18, (d.count / maxDay) * 100)}%` }
-                    }
+                    style={d.count === 0 ? undefined : { height: `${Math.max(18, (d.count / maxDay) * 100)}%` }}
                   />
                 ))}
               </div>
@@ -237,11 +213,11 @@ export default function DashboardPage() {
                 <Link
                   key={subject.id}
                   href={subjectHref(subject.name)}
-                  className="group relative flex h-full flex-col justify-between overflow-hidden rounded-2xl border border-borderSubtle bg-surface p-5 shadow-xs transition-all duration-300 ease-out hover:-translate-y-1 hover:border-brand/55 hover:shadow-card"
+                  className="shadow-xs group relative flex h-full flex-col justify-between overflow-hidden rounded-2xl border border-borderSubtle bg-surface p-5 transition-all duration-300 ease-out hover:-translate-y-1 hover:border-brand/55 hover:shadow-card"
                 >
                   {/* Top row: Status Pill + 3 dots */}
                   <div className="flex items-center justify-between gap-2">
-                    <span className="inline-flex items-center rounded-full border border-borderSubtle bg-paper/75 px-3 py-1 font-mono text-2xs font-semibold tracking-wide text-ink tabular-nums">
+                    <span className="inline-flex items-center rounded-full border border-borderSubtle bg-paper/75 px-3 py-1 font-mono text-2xs font-semibold tabular-nums tracking-wide text-ink">
                       {subject.done > 0 ? `${subject.percent}%` : "Ready"}
                     </span>
                     <div className="flex items-center gap-1.5" aria-hidden="true">

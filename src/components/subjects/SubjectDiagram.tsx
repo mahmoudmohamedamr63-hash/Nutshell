@@ -172,15 +172,7 @@ function ChemistryDiagram() {
   return (
     <g>
       <circle cx="130" cy="86" r="56" fill="#C97D32" fillOpacity="0.06" />
-      <circle
-        cx="130"
-        cy="86"
-        r="64"
-        stroke="#C97D32"
-        strokeOpacity="0.28"
-        strokeWidth="1.2"
-        strokeDasharray="4 4"
-      />
+      <circle cx="130" cy="86" r="64" stroke="#C97D32" strokeOpacity="0.28" strokeWidth="1.2" strokeDasharray="4 4" />
       <polygon
         points="130,44 166,65 166,107 130,128 94,107 94,65"
         fill="#C97D32"
@@ -192,15 +184,7 @@ function ChemistryDiagram() {
       <line x1="130" y1="53" x2="158" y2="69" stroke="#8A1F18" strokeWidth="1.5" strokeLinecap="round" />
       <line x1="158" y1="103" x2="130" y2="119" stroke="#8A1F18" strokeWidth="1.5" strokeLinecap="round" />
       <line x1="102" y1="103" x2="102" y2="69" stroke="#8A1F18" strokeWidth="1.5" strokeLinecap="round" />
-      <circle
-        cx="130"
-        cy="86"
-        r="18"
-        stroke="#C97D32"
-        strokeOpacity="0.55"
-        strokeWidth="1.2"
-        strokeDasharray="3 3"
-      />
+      <circle cx="130" cy="86" r="18" stroke="#C97D32" strokeOpacity="0.55" strokeWidth="1.2" strokeDasharray="3 3" />
       <g stroke="#1A110E" strokeWidth="1.4" strokeLinecap="round">
         <line x1="130" y1="44" x2="130" y2="25" />
         <line x1="166" y1="65" x2="188" y2="53" />
@@ -268,11 +252,7 @@ function MechanicsDiagram() {
     <g>
       <circle cx="132" cy="92" r="60" fill="#8A1F18" fillOpacity="0.05" />
       {/* Shaded parabolic envelope */}
-      <path
-        d="M 44 142 Q 130 22 216 142 Z"
-        fill="#8A1F18"
-        fillOpacity="0.07"
-      />
+      <path d="M 44 142 Q 130 22 216 142 Z" fill="#8A1F18" fillOpacity="0.07" />
       {/* Coordinate axes */}
       <line x1="44" y1="142" x2="232" y2="142" stroke="#1A110E" strokeWidth="1.5" strokeLinecap="round" />
       <polygon points="236,142 228,138 228,146" fill="#1A110E" />
@@ -343,12 +323,7 @@ function GeologyDiagram() {
       <path d="M 48 76 Q 92 70 132 75 L 128 96 Q 88 92 48 97 Z" fill="#C97D32" fillOpacity="0.16" />
       <path d="M 48 97 Q 88 92 128 96 L 124 118 Q 86 114 48 119 Z" fill="#8A1F18" fillOpacity="0.11" />
       <path d="M 48 119 Q 86 114 124 118 L 120 142 L 48 142 Z" fill="#1A110E" fillOpacity="0.07" />
-      <path
-        d="M 48 76 Q 92 70 132 75 L 120 142 L 48 142 Z"
-        stroke="#1A110E"
-        strokeWidth="1.5"
-        strokeLinejoin="round"
-      />
+      <path d="M 48 76 Q 92 70 132 75 L 120 142 L 48 142 Z" stroke="#1A110E" strokeWidth="1.5" strokeLinejoin="round" />
       <path d="M 48 97 Q 88 92 128 96" stroke="#1A110E" strokeOpacity="0.55" strokeWidth="1.1" />
       <path d="M 48 119 Q 86 114 124 118" stroke="#1A110E" strokeOpacity="0.55" strokeWidth="1.1" />
 
@@ -415,16 +390,14 @@ function EnglishDiagram() {
         strokeLinejoin="round"
       />
       {/* Bottom page thickness */}
-      <path d="M 46 130 L 46 136 C 74 130, 106 132, 130 142 C 154 132, 186 130, 214 136 L 214 130" stroke="#1A110E" strokeWidth="1.2" strokeOpacity="0.5" />
+      <path
+        d="M 46 130 L 46 136 C 74 130, 106 132, 130 142 C 154 132, 186 130, 214 136 L 214 130"
+        stroke="#1A110E"
+        strokeWidth="1.2"
+        strokeOpacity="0.5"
+      />
       {/* Left page: Classic Serif 'Aa' + Text Lines */}
-      <text
-        x="62"
-        y="94"
-        fill="#8A1F18"
-        fontFamily="Georgia, serif"
-        fontSize="26"
-        fontWeight="700"
-      >
+      <text x="62" y="94" fill="#8A1F18" fontFamily="Georgia, serif" fontSize="26" fontWeight="700">
         Aa
       </text>
       <g stroke="#1A110E" strokeOpacity="0.32" strokeWidth="1.4" strokeLinecap="round">
@@ -432,14 +405,7 @@ function EnglishDiagram() {
         <line x1="62" y1="115" x2="106" y2="117" />
       </g>
       {/* Right page: Editorial quotation marks & paragraph lines */}
-      <text
-        x="144"
-        y="92"
-        fill="#C97D32"
-        fontFamily="Georgia, serif"
-        fontSize="30"
-        fontWeight="700"
-      >
+      <text x="144" y="92" fill="#C97D32" fontFamily="Georgia, serif" fontSize="30" fontWeight="700">
         “
       </text>
       <g stroke="#1A110E" strokeOpacity="0.34" strokeWidth="1.4" strokeLinecap="round">
@@ -502,15 +468,7 @@ function ArabicDiagram() {
       />
       {/* Crisp inner circular parchment medallion */}
       <circle cx="130" cy="86" r="38" fill="#FFFFFF" stroke="#1A110E" strokeWidth="1.6" />
-      <circle
-        cx="130"
-        cy="86"
-        r="33"
-        stroke="#C97D32"
-        strokeOpacity="0.45"
-        strokeWidth="1"
-        strokeDasharray="3 3"
-      />
+      <circle cx="130" cy="86" r="33" stroke="#C97D32" strokeOpacity="0.45" strokeWidth="1" strokeDasharray="3 3" />
       {/* Clean Arabic 'ض' (لغة الضاد) centered inside medallion */}
       <text
         x="130"
@@ -592,7 +550,13 @@ function FrenchDiagram() {
         <circle cx="130" cy="22" r="8" stroke="#8A1F18" strokeOpacity="0.35" strokeWidth="1.1" />
       </g>
       {/* Subtle architectural French 'FR' / accent arc */}
-      <path d="M 108 144 A 22 22 0 0 1 152 144" stroke="#8A1F18" strokeOpacity="0.45" strokeWidth="1.2" strokeDasharray="3 3" />
+      <path
+        d="M 108 144 A 22 22 0 0 1 152 144"
+        stroke="#8A1F18"
+        strokeOpacity="0.45"
+        strokeWidth="1.2"
+        strokeDasharray="3 3"
+      />
     </g>
   );
 }
@@ -610,19 +574,21 @@ function GermanDiagram() {
         strokeDasharray="4 4"
       />
       {/* Stepped Plinth Base */}
-      <rect x="46" y="138" width="168" height="7" rx="2" fill="#1A110E" fillOpacity="0.12" stroke="#1A110E" strokeWidth="1.5" />
+      <rect
+        x="46"
+        y="138"
+        width="168"
+        height="7"
+        rx="2"
+        fill="#1A110E"
+        fillOpacity="0.12"
+        stroke="#1A110E"
+        strokeWidth="1.5"
+      />
       {/* 6 Classical Doric Columns */}
       {[64, 88, 112, 148, 172, 196].map((x) => (
         <g key={x}>
-          <rect
-            x={x - 5}
-            y="72"
-            width="10"
-            height="66"
-            fill="#FFFFFF"
-            stroke="#1A110E"
-            strokeWidth="1.5"
-          />
+          <rect x={x - 5} y="72" width="10" height="66" fill="#FFFFFF" stroke="#1A110E" strokeWidth="1.5" />
           <line x1={x} y1="76" x2={x} y2="134" stroke="#1A110E" strokeOpacity="0.22" strokeWidth="1" />
           <rect x={x - 7} y="69" width="14" height="3.5" rx="1" fill="#C97D32" stroke="#1A110E" strokeWidth="1.1" />
         </g>
@@ -631,7 +597,17 @@ function GermanDiagram() {
       <rect x="48" y="56" width="164" height="13" rx="2" fill="#FBF6EE" stroke="#1A110E" strokeWidth="1.6" />
       <line x1="56" y1="62.5" x2="204" y2="62.5" stroke="#8A1F18" strokeWidth="1.6" strokeDasharray="8 6" />
       {/* Central Attic Pedestal */}
-      <rect x="98" y="42" width="64" height="14" rx="2" fill="#8A1F18" fillOpacity="0.86" stroke="#1A110E" strokeWidth="1.5" />
+      <rect
+        x="98"
+        y="42"
+        width="64"
+        height="14"
+        rx="2"
+        fill="#8A1F18"
+        fillOpacity="0.86"
+        stroke="#1A110E"
+        strokeWidth="1.5"
+      />
       {/* Stylized Quadriga Crown Emblem */}
       <g className="svg-float-gentle">
         <path

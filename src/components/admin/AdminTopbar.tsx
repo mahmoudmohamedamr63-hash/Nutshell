@@ -21,7 +21,7 @@ export function AdminTopbar({ currentView, onMenuOpen, onNotifications, pendingC
         >
           <Icon name="menu" size={5} />
         </button>
-        <h1 className="font-serif truncate text-xl font-semibold sm:text-2xl">{ADMIN_PAGE_TITLES[currentView]}</h1>
+        <h1 className="truncate font-serif text-xl font-semibold sm:text-2xl">{ADMIN_PAGE_TITLES[currentView]}</h1>
       </div>
 
       <button

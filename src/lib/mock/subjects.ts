@@ -2,13 +2,7 @@ import type { IconName } from "@/components/ui/Icon";
 import { subjectSlug } from "@/lib/routes";
 import { getSubjectAsset } from "@/lib/subjectAssets";
 
-export type SubjectCategory =
-  | "Core Science"
-  | "Life Science"
-  | "Languages"
-  | "Religious Studies"
-  | "Humanities";
-
+export type SubjectCategory = "Core Science" | "Life Science" | "Languages" | "Religious Studies" | "Humanities";
 
 export interface Subject {
   id: number;
@@ -24,7 +18,6 @@ export interface Subject {
   featuredLoTitle?: string;
   featuredSummary?: string;
 }
-
 
 /** Concepts the student has finished, derived from the subject's progress percentage. */
 export function completedConcepts(subject: Subject) {

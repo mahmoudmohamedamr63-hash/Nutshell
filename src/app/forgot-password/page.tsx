@@ -39,7 +39,7 @@ export default function ForgotPasswordPage() {
   return (
     <AuthShell visual={<AuthPreview />}>
       <div className="mb-8">
-        <h1 className="font-serif mb-2 text-3xl font-semibold tracking-tight text-ink">Reset your password</h1>
+        <h1 className="mb-2 font-serif text-3xl font-semibold tracking-tight text-ink">Reset your password</h1>
         <p className="text-sm leading-relaxed text-inkMuted">
           Enter your account email and we will send you a link to choose a new password.
         </p>

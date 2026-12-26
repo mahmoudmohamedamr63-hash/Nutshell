@@ -32,8 +32,7 @@ export function AnimatedNumber({
 
   useEffect(() => {
     const prefersReduced =
-      typeof window !== "undefined" &&
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
     if (prefersReduced || value <= 0) {
       setDisplay(value);

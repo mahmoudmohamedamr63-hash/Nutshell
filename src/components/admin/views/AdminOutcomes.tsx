@@ -11,12 +11,7 @@ import { ConfirmDialog } from "@/components/ui/ConfirmDialog";
 import { Icon } from "@/components/ui/Icon";
 import { useApiData } from "@/hooks/useApiData";
 import { apiRequest, ApiError } from "@/lib/api";
-import {
-  plural,
-  timeAgo,
-  type LearningOutcomeInput,
-  type LearningOutcomeRecord,
-} from "@/lib/admin";
+import { plural, timeAgo, type LearningOutcomeInput, type LearningOutcomeRecord } from "@/lib/admin";
 import type { AdminView } from "@/lib/adminViews";
 import { cn } from "@/lib/utils";
 
@@ -187,17 +182,12 @@ function OutcomeList({
           </p>
           <ul className="space-y-3">
             {filtered.map((lo) => (
-              <li
-                key={lo.id}
-                className="panel-card flex flex-wrap items-start justify-between gap-4 rounded-xl p-5"
-              >
+              <li key={lo.id} className="panel-card flex flex-wrap items-start justify-between gap-4 rounded-xl p-5">
                 <div className="min-w-0 flex-1">
                   <div className="flex flex-wrap items-center gap-2">
                     <Badge tone="brand">{lo.code}</Badge>
                     <span className="text-xs font-medium text-paperDim">{lo.subject}</span>
-                    <Badge tone={lo.published ? "success" : "neutral"}>
-                      {lo.published ? "Published" : "Draft"}
-                    </Badge>
+                    <Badge tone={lo.published ? "success" : "neutral"}>{lo.published ? "Published" : "Draft"}</Badge>
                     <span className="text-2xs text-paperDim">Order #{lo.order}</span>
                   </div>
                   <h3 className="mt-2 text-base font-semibold text-ink">{lo.title}</h3>
@@ -261,9 +251,7 @@ function OutcomeList({
         tone="danger"
         title="Delete this learning outcome?"
         description={
-          toDelete
-            ? `${toDelete.code} (${toDelete.title}) will be removed from the canonical LO registry.`
-            : undefined
+          toDelete ? `${toDelete.code} (${toDelete.title}) will be removed from the canonical LO registry.` : undefined
         }
         confirmLabel="Delete outcome"
         onConfirm={confirmDelete}

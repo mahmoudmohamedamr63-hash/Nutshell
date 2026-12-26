@@ -7,14 +7,14 @@ the code is marked with `// TODO(api): METHOD /path`, so `grep -rn "TODO(api)" s
 
 ## How the frontend reaches the API
 
-| Item      | Behaviour                                                                                                     |
-| --------- | ------------------------------------------------------------------------------------------------------------- |
-| Client    | `src/lib/api.ts`, a thin `fetch` wrapper (`apiRequest<T>(path, options)`)                                     |
-| Base URL  | `NEXT_PUBLIC_API_URL`, for example `http://localhost:8000` (see `.env.local.example`)                         |
-| Demo mode | With `NEXT_PUBLIC_API_URL` unset, `apiRequest` is answered by `src/lib/mock/demoApi.ts`                       |
-| Format    | JSON in, JSON out. `204 No Content` is fine for writes                                                        |
-| Session   | Cookie based (`nutshell_session` HttpOnly cookie in production; `nutshell_demo_session` in demo mode only)     |
-| Errors    | Any non-2xx response becomes an `ApiError` whose message is read from `{ detail }`                            |
+| Item      | Behaviour                                                                                                  |
+| --------- | ---------------------------------------------------------------------------------------------------------- |
+| Client    | `src/lib/api.ts`, a thin `fetch` wrapper (`apiRequest<T>(path, options)`)                                  |
+| Base URL  | `NEXT_PUBLIC_API_URL`, for example `http://localhost:8000` (see `.env.local.example`)                      |
+| Demo mode | With `NEXT_PUBLIC_API_URL` unset, `apiRequest` is answered by `src/lib/mock/demoApi.ts`                    |
+| Format    | JSON in, JSON out. `204 No Content` is fine for writes                                                     |
+| Session   | Cookie based (`nutshell_session` HttpOnly cookie in production; `nutshell_demo_session` in demo mode only) |
+| Errors    | Any non-2xx response becomes an `ApiError` whose message is read from `{ detail }`                         |
 
 ## Unified Domain Architecture (`src/lib/models.ts`)
 
@@ -61,14 +61,14 @@ protected routes (`/dashboard`, `/subjects`, `/assessments`, `/events`, `/resour
 
 ### Auth
 
-| Endpoint                     | Request body                                                          | Response                                       | Used in                                 |
-| ---------------------------- | --------------------------------------------------------------------- | ---------------------------------------------- | --------------------------------------- |
-| `POST /auth/login`           | `{ email, password, remember }`                                       | `200 { role: "student" \| "admin" }` + cookie  | `app/signin/page.tsx`                   |
-| `POST /auth/register`        | `{ role, grade?, adminCode?, subjectIds?, fullName, email, password }`| `201 { status: "created" \| "pending" }`       | `app/signup/page.tsx`                   |
-| `POST /auth/forgot-password` | `{ email }`                                                           | `204`                                          | `app/forgot-password/page.tsx`          |
-| `POST /auth/reset-password`  | `{ token, password }`                                                 | `204` or `400`                                 | `components/auth/ResetPasswordForm.tsx` |
-| `POST /auth/logout`          | none                                                                  | `204`                                          | `lib/auth.ts`                           |
-| `POST /auth/change-password` | `{ currentPassword, newPassword }`                                    | `204` or `400`/`401`                           | `app/(account)/settings/page.tsx`       |
+| Endpoint                     | Request body                                                           | Response                                      | Used in                                 |
+| ---------------------------- | ---------------------------------------------------------------------- | --------------------------------------------- | --------------------------------------- |
+| `POST /auth/login`           | `{ email, password, remember }`                                        | `200 { role: "student" \| "admin" }` + cookie | `app/signin/page.tsx`                   |
+| `POST /auth/register`        | `{ role, grade?, adminCode?, subjectIds?, fullName, email, password }` | `201 { status: "created" \| "pending" }`      | `app/signup/page.tsx`                   |
+| `POST /auth/forgot-password` | `{ email }`                                                            | `204`                                         | `app/forgot-password/page.tsx`          |
+| `POST /auth/reset-password`  | `{ token, password }`                                                  | `204` or `400`                                | `components/auth/ResetPasswordForm.tsx` |
+| `POST /auth/logout`          | none                                                                   | `204`                                         | `lib/auth.ts`                           |
+| `POST /auth/change-password` | `{ currentPassword, newPassword }`                                     | `204` or `400`/`401`                          | `app/(account)/settings/page.tsx`       |
 
 ### Current user
 
@@ -84,47 +84,47 @@ protected routes (`/dashboard`, `/subjects`, `/assessments`, `/events`, `/resour
 
 ### Learning, Events & Resources
 
-| Endpoint                       | Request body             | Response                                                       |
-| ------------------------------ | ------------------------ | -------------------------------------------------------------- |
-| `GET /subjects`                |                          | `Subject[]`                                                    |
-| `GET /subjects/:slug/course`   |                          | `Course` (supports optional `?lo=` filter), or `404`           |
-| `PUT /concepts/:id/completion` | `{ completed: boolean }` | `204`                                                          |
-| `GET /concepts/:id/video`      |                          | `{ url, durationSeconds }`                                     |
-| `GET /dashboard`               |                          | `{ upcoming: UpcomingAssessment[], activity: ActivityEvent[] }`|
-| `GET /events`                  |                          | `EventDetail[]`                                                |
-| `GET /resources`               |                          | `ConceptResource[]`                                            |
-| `GET /notifications`           |                          | `Notification[]`                                               |
-| `POST /notifications/read`     | none                     | `204`                                                          |
+| Endpoint                       | Request body             | Response                                                        |
+| ------------------------------ | ------------------------ | --------------------------------------------------------------- |
+| `GET /subjects`                |                          | `Subject[]`                                                     |
+| `GET /subjects/:slug/course`   |                          | `Course` (supports optional `?lo=` filter), or `404`            |
+| `PUT /concepts/:id/completion` | `{ completed: boolean }` | `204`                                                           |
+| `GET /concepts/:id/video`      |                          | `{ url, durationSeconds }`                                      |
+| `GET /dashboard`               |                          | `{ upcoming: UpcomingAssessment[], activity: ActivityEvent[] }` |
+| `GET /events`                  |                          | `EventDetail[]`                                                 |
+| `GET /resources`               |                          | `ConceptResource[]`                                             |
+| `GET /notifications`           |                          | `Notification[]`                                                |
+| `POST /notifications/read`     | none                     | `204`                                                           |
 
 ### Assessments
 
-| Endpoint                              | Request body            | Response                        |
-| ------------------------------------- | ----------------------- | ------------------------------- |
-| `GET /assessments?type=objective`     |                         | `LOExam[]`                      |
-| `GET /assessments?type=comprehensive` |                         | `ComprehensiveExam[]`           |
-| `GET /assessments/:examId/questions`  |                         | `ExamQuestion[]`                |
-| `POST /assessments/:examId/attempts`  | `{ answers, timedOut }` | `AttemptResult`                 |
+| Endpoint                              | Request body            | Response              |
+| ------------------------------------- | ----------------------- | --------------------- |
+| `GET /assessments?type=objective`     |                         | `LOExam[]`            |
+| `GET /assessments?type=comprehensive` |                         | `ComprehensiveExam[]` |
+| `GET /assessments/:examId/questions`  |                         | `ExamQuestion[]`      |
+| `POST /assessments/:examId/attempts`  | `{ answers, timedOut }` | `AttemptResult`       |
 
 ### Admin Console (`/admin/*`)
 
-| Endpoint                                       | Request body             | Response                      | Used in                             |
-| ---------------------------------------------- | ------------------------ | ----------------------------- | ----------------------------------- |
-| `GET /admin/me`                                |                          | `AdminMe`                     | `components/admin/AdminConsole.tsx` |
-| `GET /admin/overview`                          |                          | `OverviewData`                | `views/AdminOverview.tsx`           |
-| `GET /admin/outcomes[?subject=id]`             |                          | `LearningOutcomeRecord[]`     | `views/AdminOutcomes.tsx`           |
-| `POST /admin/outcomes`, `PUT .../:id`          | `LearningOutcomeInput`   | `LearningOutcomeRecord`       | `views/AdminOutcomes.tsx`           |
-| `DELETE /admin/outcomes/:id`                   |                          | `204`                         | `views/AdminOutcomes.tsx`           |
-| `GET /admin/concepts[?subject=id]`             |                          | `ConceptSummary[]`            | `views/AdminLessons.tsx`            |
-| `GET /admin/concepts/:id`                      |                          | `ConceptDetail`               | `views/AdminLessons.tsx`            |
-| `POST /admin/concepts`, `PUT /admin/concepts/:id` | `ConceptInput`        | `201 { id }`, `204`           | `views/AdminLessons.tsx`            |
-| `DELETE /admin/concepts/:id`                   |                          | `204`                         | `views/AdminLessons.tsx`            |
-| `GET /admin/question-bank[?subject=id]`        |                          | `BankQuestion[]`              | `views/AdminQuestionBank.tsx`       |
-| `POST /admin/question-bank`, `PUT .../:id`     | `BankQuestionInput`      | `201 { id }`, `204`           | `views/AdminQuestionBank.tsx`       |
-| `DELETE /admin/question-bank/:id`              |                          | `204`                         | `views/AdminQuestionBank.tsx`       |
-| `GET /admin/exams`, `GET /admin/exams/:id`     |                          | `ExamSummary[]`, `ExamDetail` | `views/AdminExams.tsx`              |
-| `POST /admin/exams`, `PUT /admin/exams/:id`    | `ExamInput`              | `201 { id }`, `204`           | `views/AdminExams.tsx`              |
-| `DELETE /admin/exams/:id`                      |                          | `204`                         | `views/AdminExams.tsx`              |
-| `GET /admin/events`, `POST`, `PUT`, `DELETE`   | `EventInput`             | `EventSummary[]`, `201`/`204` | `views/AdminEvents.tsx`             |
-| `GET /admin/students`                          |                          | `StudentRow[]`                | `views/AdminStudents.tsx`           |
-| `GET /admin/team`, `approve`, `reject`, `revoke`| `{ subjectIds }`        | `TeamData`, `204`             | `views/AdminTeam.tsx`               |
-| `GET /admin/content`, `PUT /admin/content`     | `ContentItem`            | `ContentItem[]`, `204`        | `views/AdminContent.tsx`            |
+| Endpoint                                          | Request body           | Response                      | Used in                             |
+| ------------------------------------------------- | ---------------------- | ----------------------------- | ----------------------------------- |
+| `GET /admin/me`                                   |                        | `AdminMe`                     | `components/admin/AdminConsole.tsx` |
+| `GET /admin/overview`                             |                        | `OverviewData`                | `views/AdminOverview.tsx`           |
+| `GET /admin/outcomes[?subject=id]`                |                        | `LearningOutcomeRecord[]`     | `views/AdminOutcomes.tsx`           |
+| `POST /admin/outcomes`, `PUT .../:id`             | `LearningOutcomeInput` | `LearningOutcomeRecord`       | `views/AdminOutcomes.tsx`           |
+| `DELETE /admin/outcomes/:id`                      |                        | `204`                         | `views/AdminOutcomes.tsx`           |
+| `GET /admin/concepts[?subject=id]`                |                        | `ConceptSummary[]`            | `views/AdminLessons.tsx`            |
+| `GET /admin/concepts/:id`                         |                        | `ConceptDetail`               | `views/AdminLessons.tsx`            |
+| `POST /admin/concepts`, `PUT /admin/concepts/:id` | `ConceptInput`         | `201 { id }`, `204`           | `views/AdminLessons.tsx`            |
+| `DELETE /admin/concepts/:id`                      |                        | `204`                         | `views/AdminLessons.tsx`            |
+| `GET /admin/question-bank[?subject=id]`           |                        | `BankQuestion[]`              | `views/AdminQuestionBank.tsx`       |
+| `POST /admin/question-bank`, `PUT .../:id`        | `BankQuestionInput`    | `201 { id }`, `204`           | `views/AdminQuestionBank.tsx`       |
+| `DELETE /admin/question-bank/:id`                 |                        | `204`                         | `views/AdminQuestionBank.tsx`       |
+| `GET /admin/exams`, `GET /admin/exams/:id`        |                        | `ExamSummary[]`, `ExamDetail` | `views/AdminExams.tsx`              |
+| `POST /admin/exams`, `PUT /admin/exams/:id`       | `ExamInput`            | `201 { id }`, `204`           | `views/AdminExams.tsx`              |
+| `DELETE /admin/exams/:id`                         |                        | `204`                         | `views/AdminExams.tsx`              |
+| `GET /admin/events`, `POST`, `PUT`, `DELETE`      | `EventInput`           | `EventSummary[]`, `201`/`204` | `views/AdminEvents.tsx`             |
+| `GET /admin/students`                             |                        | `StudentRow[]`                | `views/AdminStudents.tsx`           |
+| `GET /admin/team`, `approve`, `reject`, `revoke`  | `{ subjectIds }`       | `TeamData`, `204`             | `views/AdminTeam.tsx`               |
+| `GET /admin/content`, `PUT /admin/content`        | `ContentItem`          | `ContentItem[]`, `204`        | `views/AdminContent.tsx`            |

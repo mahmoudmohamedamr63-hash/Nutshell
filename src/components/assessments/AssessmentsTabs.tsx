@@ -31,9 +31,7 @@ type Tab = (typeof TABS)[number]["id"];
 
 export function AssessmentsTabs() {
   const [tab, setTab] = useState<Tab>("lo");
-  const { data, isLoading, error, reload } = useApiData<BackendAssessmentRow[]>(
-    IS_DEMO ? null : "/assessments"
-  );
+  const { data, isLoading, error, reload } = useApiData<BackendAssessmentRow[]>(IS_DEMO ? null : "/assessments");
 
   const { objective, comprehensive } = useMemo(() => {
     if (IS_DEMO) {
@@ -43,21 +41,21 @@ export function AssessmentsTabs() {
     const obj: LOExam[] = rows
       .filter((r) => r.kind === "objective" || r.kind === "quiz")
       .map((r) => ({
-       id: r.id,
+        id: r.id,
         tag: r.subject,
         subject: r.subject,
-       lo: "",
-       title: r.title,
-       description: r.description || `${r.subject} learning outcome assessment`,
-       questions: r.questionCount,
+        lo: "",
+        title: r.title,
+        description: r.description || `${r.subject} learning outcome assessment`,
+        questions: r.questionCount,
         minutes: r.minutes,
-       status: r.attempts > 0 ? "Completed" : "Available",
-       score: typeof r.bestPercent === "number" ? r.bestPercent : undefined,
-       ctaLabel: r.attempts > 0 ? "Review results" : "Start assessment",
-   }));
+        status: r.attempts > 0 ? "Completed" : "Available",
+        score: typeof r.bestPercent === "number" ? r.bestPercent : undefined,
+        ctaLabel: r.attempts > 0 ? "Review results" : "Start assessment",
+      }));
     const comp: ComprehensiveExam[] = rows
-     .filter((r) => r.kind !== "objective" && r.kind !== "quiz")
-     .map((r) => ({
+      .filter((r) => r.kind !== "objective" && r.kind !== "quiz")
+      .map((r) => ({
         id: r.id,
         kind: r.kind === "final" ? "Final Examination" : "Midterm Exam",
         subject: r.subject,
@@ -66,7 +64,7 @@ export function AssessmentsTabs() {
         questionsLabel: `${r.questionCount} questions`,
         totalMinutes: r.minutes,
         locked: false,
-    }));
+      }));
     return { objective: obj, comprehensive: comp };
   }, [data]);
 
@@ -97,21 +95,14 @@ export function AssessmentsTabs() {
         </div>
       ) : (
         <>
-          <section
-            id="assessments-panel-lo"
-            role="tabpanel"
-            aria-labelledby="assessments-tab-lo"
-            hidden={tab !== "lo"}
-          >
+          <section id="assessments-panel-lo" role="tabpanel" aria-labelledby="assessments-tab-lo" hidden={tab !== "lo"}>
             <div className="mb-6 flex flex-col justify-between gap-1 sm:flex-row sm:items-baseline">
               <h2 className="text-lg font-semibold">Learning objective quizzes</h2>
               <p className="text-xs text-paperDim">One short quiz per learning objective</p>
             </div>
             {objective.length === 0 ? (
               <div className="rounded-xl border border-borderSubtle bg-surface p-8 text-center">
-                <p className="font-serif text-lg font-semibold text-ink">
-                  No objective quizzes published yet
-                </p>
+                <p className="font-serif text-lg font-semibold text-ink">No objective quizzes published yet</p>
                 <p className="mt-1 text-xs text-inkMuted">
                   Quizzes added for your grade will appear here automatically.
                 </p>
@@ -137,9 +128,7 @@ export function AssessmentsTabs() {
             </div>
             {comprehensive.length === 0 ? (
               <div className="rounded-xl border border-borderSubtle bg-surface p-8 text-center">
-                <p className="font-serif text-lg font-semibold text-ink">
-                  No comprehensive exams published yet
-                </p>
+                <p className="font-serif text-lg font-semibold text-ink">No comprehensive exams published yet</p>
                 <p className="mt-1 text-xs text-inkMuted">
                   Midterm and final exams for your grade will appear here once published.
                 </p>

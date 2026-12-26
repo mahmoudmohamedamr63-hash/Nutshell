@@ -103,12 +103,10 @@ export default function SignUpPage() {
     <AuthShell
       visual={
         <AuthVisualPanel>
-          <p className="mb-3 text-2xs font-semibold uppercase tracking-[0.2em] text-brand">
-            Everything in a Nutshell
-          </p>
+          <p className="mb-3 text-2xs font-semibold uppercase tracking-[0.2em] text-brand">Everything in a Nutshell</p>
           <h2 className="mb-7 font-serif text-4xl font-semibold leading-[1.12] tracking-tight text-ink">
             Grade 10 and 11 STEM, organized by{" "}
-            <span className="italic font-normal text-brand">learning objective.</span>
+            <span className="font-normal italic text-brand">learning objective.</span>
           </h2>
           <ul className="space-y-3.5 text-sm leading-relaxed text-inkMuted">
             {HIGHLIGHTS.map((item) => (
@@ -124,7 +122,7 @@ export default function SignUpPage() {
       }
     >
       <div className="mb-8">
-        <h1 className="font-serif mb-2 text-3xl font-semibold tracking-tight text-ink">Create an account</h1>
+        <h1 className="mb-2 font-serif text-3xl font-semibold tracking-tight text-ink">Create an account</h1>
         <p className="text-sm text-inkMuted">Choose your role and grade to get started.</p>
       </div>
 

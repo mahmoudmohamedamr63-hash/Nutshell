@@ -101,40 +101,38 @@ export function Footer({ variant = "compact", tone = "light" }: FooterProps) {
           ))}
         </div>
 
-        
-      <div className="mt-14 flex flex-col justify-between gap-5 border-t border-borderSubtle pt-6 text-xs text-paperDim sm:flex-row sm:items-center">
-        <p>© {year} Nutshell. All rights reserved.</p>
+        <div className="mt-14 flex flex-col justify-between gap-5 border-t border-borderSubtle pt-6 text-xs text-paperDim sm:flex-row sm:items-center">
+          <p>© {year} Nutshell. All rights reserved.</p>
 
-        <nav aria-label="Social media links" className="flex flex-wrap gap-6">
-          <a
-          href="https://youtube.com/@ncssnutshell?si=0gvY7wo1pBdoi2su"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="transition-colors hover:text-brand"
-         >
-          YouTube
-         </a>
+          <nav aria-label="Social media links" className="flex flex-wrap gap-6">
+            <a
+              href="https://youtube.com/@ncssnutshell?si=0gvY7wo1pBdoi2su"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="transition-colors hover:text-brand"
+            >
+              YouTube
+            </a>
 
-         <a
-          href="https://www.instagram.com/nutshell.ncss?psln=dXA1eHVkbnk0ZWtj"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="transition-colors hover:text-brand"
-         >
-         Instagram
-         </a>
+            <a
+              href="https://www.instagram.com/nutshell.ncss?psln=dXA1eHVkbnk0ZWtj"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="transition-colors hover:text-brand"
+            >
+              Instagram
+            </a>
 
-         <a
-          href="https://chat.whatsapp.com/GC7ruavrqvSE2n3THXxF9M?s=cl&p=a&iam=2"
-         target="_blank"
-         rel="noopener noreferrer"
-          className="transition-colors hover:text-brand"
-          >
-         WhatsApp
-         </a>
-       </nav>
-      </div>
-
+            <a
+              href="https://chat.whatsapp.com/GC7ruavrqvSE2n3THXxF9M?s=cl&p=a&iam=2"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="transition-colors hover:text-brand"
+            >
+              WhatsApp
+            </a>
+          </nav>
+        </div>
       </div>
     </footer>
   );

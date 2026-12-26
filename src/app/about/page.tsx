@@ -50,18 +50,14 @@ export default function AboutPage() {
         {/* Editorial Mission Hero */}
         <section className="bg-swiss-grid border-b border-borderSubtle px-5 py-20 sm:px-8 lg:py-28">
           <div className="mx-auto max-w-page">
-            <p className="text-2xs font-semibold uppercase tracking-[0.2em] text-brand">
-              About Nutshell
-            </p>
+            <p className="text-2xs font-semibold uppercase tracking-[0.2em] text-brand">About Nutshell</p>
             <h1 className="mt-3 max-w-3xl font-serif text-display font-semibold tracking-tight text-ink">
-              STEM education structured with{" "}
-              <span className="italic font-normal text-brand">editorial clarity.</span>
+              STEM education structured with <span className="font-normal italic text-brand">editorial clarity.</span>
             </h1>
             <p className="mt-6 max-w-2xl text-base leading-relaxed text-inkMuted sm:text-lg">
-              Nutshell is a Grade 10 and 11 learning platform built by Egyptian STEM students
-              around one core principle: complex science and mathematics become intuitive when
-              organized into canonical learning objectives, focused concept lessons, and immediate
-              worked practice.
+              Nutshell is a Grade 10 and 11 learning platform built by Egyptian STEM students around one core principle:
+              complex science and mathematics become intuitive when organized into canonical learning objectives,
+              focused concept lessons, and immediate worked practice.
             </p>
             <div className="mt-8 flex flex-wrap items-center gap-3.5">
               <ButtonLink href={ROUTES.signUp} variant="primary" size="lg">
@@ -79,20 +75,18 @@ export default function AboutPage() {
         <section className="border-b border-borderSubtle bg-paper px-5 py-20 sm:px-8 lg:py-24">
           <div className="mx-auto max-w-page">
             <div className="max-w-2xl">
-              <p className="text-2xs font-semibold uppercase tracking-[0.2em] text-brand">
-                Our Method
-              </p>
+              <p className="text-2xs font-semibold uppercase tracking-[0.2em] text-brand">Our Method</p>
               <h2 className="mt-2 font-serif text-headline font-semibold text-ink">
                 Subject → Objective → Concept → Mastery.
               </h2>
               <p className="mt-4 text-body leading-relaxed text-inkMuted">
-                Traditional textbooks and scattered playlists leave students guessing how topics
-                connect or what an exam actually tests. Nutshell unifies the curriculum hierarchy
-                across both the student study desk and the educator console.
+                Traditional textbooks and scattered playlists leave students guessing how topics connect or what an exam
+                actually tests. Nutshell unifies the curriculum hierarchy across both the student study desk and the
+                educator console.
               </p>
             </div>
 
-            <div className="mt-14 grid divide-y divide-borderSubtle border-t border-b border-borderSubtle lg:grid-cols-3 lg:divide-x lg:divide-y-0">
+            <div className="mt-14 grid divide-y divide-borderSubtle border-b border-t border-borderSubtle lg:grid-cols-3 lg:divide-x lg:divide-y-0">
               {PILLARS.map((pillar) => (
                 <article key={pillar.num} className="py-8 lg:px-8 lg:first:pl-0 lg:last:pr-0">
                   <span className="font-mono text-xs font-semibold text-brand">{pillar.num}</span>
@@ -109,15 +103,11 @@ export default function AboutPage() {
           <div className="mx-auto max-w-page">
             <div className="flex flex-col justify-between gap-6 border-b border-borderSubtle pb-8 md:flex-row md:items-end">
               <div className="max-w-2xl">
-                <p className="text-2xs font-semibold uppercase tracking-[0.2em] text-brand">
-                  Curriculum Scope
-                </p>
-                <h2 className="mt-2 font-serif text-headline font-semibold text-ink">
-                  Grade 10 &amp; 11 STEM Index
-                </h2>
+                <p className="text-2xs font-semibold uppercase tracking-[0.2em] text-brand">Curriculum Scope</p>
+                <h2 className="mt-2 font-serif text-headline font-semibold text-ink">Grade 10 &amp; 11 STEM Index</h2>
                 <p className="mt-3 text-body text-inkMuted">
-                  Covering Core Sciences, Life Sciences, Languages, Religious Studies, and
-                  Humanities in one cohesive workspace.
+                  Covering Core Sciences, Life Sciences, Languages, Religious Studies, and Humanities in one cohesive
+                  workspace.
                 </p>
               </div>
               <ButtonLink href={ROUTES.subjects} variant="outline">
@@ -135,9 +125,7 @@ export default function AboutPage() {
               ].map((stat) => (
                 <div key={stat.label} className="px-5 py-5 sm:px-8">
                   <dt className="text-xs text-paperDim">{stat.label}</dt>
-                  <dd className="mt-1 font-serif text-3xl font-semibold text-ink tabular-nums">
-                    {stat.value}
-                  </dd>
+                  <dd className="mt-1 font-serif text-3xl font-semibold tabular-nums text-ink">{stat.value}</dd>
                 </div>
               ))}
             </dl>

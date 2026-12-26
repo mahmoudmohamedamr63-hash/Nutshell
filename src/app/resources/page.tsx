@@ -131,10 +131,7 @@ export default function ResourcesPage() {
                       Download
                     </a>
                   </div>
-                  <Link
-                    href={subjectHref(res.subject, res.lo)}
-                    className="text-2xs text-paperDim hover:text-brand"
-                  >
+                  <Link href={subjectHref(res.subject, res.lo)} className="text-2xs text-paperDim hover:text-brand">
                     Open lesson
                   </Link>
                 </div>

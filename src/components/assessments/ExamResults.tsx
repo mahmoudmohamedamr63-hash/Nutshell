@@ -30,7 +30,7 @@ export function ExamResults({ questions, answers, onRetake }: ExamResultsProps) 
         <Badge tone="brand" className="mb-5">
           Assessment completed
         </Badge>
-        <h1 className="font-serif mb-6 text-3xl font-semibold tracking-tight sm:text-4xl">Your results</h1>
+        <h1 className="mb-6 font-serif text-3xl font-semibold tracking-tight sm:text-4xl">Your results</h1>
 
         <ScoreRing percent={percent} />
 

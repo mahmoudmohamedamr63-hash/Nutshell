@@ -21,7 +21,7 @@ export default function ResetPasswordPage({ searchParams }: ResetPasswordPagePro
       {token ? (
         <>
           <div className="mb-8">
-            <h1 className="font-serif mb-2 text-3xl font-semibold tracking-tight text-ink">Choose a new password</h1>
+            <h1 className="mb-2 font-serif text-3xl font-semibold tracking-tight text-ink">Choose a new password</h1>
             <p className="text-sm text-inkMuted">Use at least {MIN_PASSWORD_LENGTH} characters.</p>
           </div>
           <ResetPasswordForm token={token} />
@@ -29,7 +29,9 @@ export default function ResetPasswordPage({ searchParams }: ResetPasswordPagePro
       ) : (
         <>
           <div className="mb-8">
-            <h1 className="font-serif mb-2 text-3xl font-semibold tracking-tight text-ink">This reset link isn&apos;t valid</h1>
+            <h1 className="mb-2 font-serif text-3xl font-semibold tracking-tight text-ink">
+              This reset link isn&apos;t valid
+            </h1>
             <p className="text-sm leading-relaxed text-inkMuted">
               The link is incomplete or has expired. Request a new one and try again.
             </p>

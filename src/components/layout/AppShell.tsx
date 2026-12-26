@@ -19,10 +19,7 @@ export function AppShell({ children, contentClassName }: AppShellProps) {
         <AppNavbar />
         <main
           id="main-content"
-          className={cn(
-            "relative z-10 mx-auto w-full max-w-page flex-1 px-5 pb-16 pt-28 sm:px-8",
-            contentClassName
-          )}
+          className={cn("relative z-10 mx-auto w-full max-w-page flex-1 px-5 pb-16 pt-28 sm:px-8", contentClassName)}
         >
           {children}
         </main>

@@ -15,8 +15,7 @@ export function ScrollAnimations() {
 
   useEffect(() => {
     const prefersReduced =
-      typeof window !== "undefined" &&
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
     let smoothRatio = 0;
     let lastTime = 0;
@@ -66,10 +65,7 @@ export function ScrollAnimations() {
   }, []);
 
   return (
-    <div
-      aria-hidden="true"
-      className="pointer-events-none fixed top-0 right-0 left-0 z-50 h-[2px] bg-transparent"
-    >
+    <div aria-hidden="true" className="pointer-events-none fixed left-0 right-0 top-0 z-50 h-[2px] bg-transparent">
       <div
         ref={barRef}
         className="h-full w-full origin-left bg-brand will-change-transform"

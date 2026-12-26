@@ -57,17 +57,14 @@ export function AdminResources({ me, showToast }: AdminViewProps) {
   const [formError, setFormError] = useState("");
 
   const availableOutcomes = useMemo(() => {
-  return (outcomes.data ?? []).filter((o) => {
-    const normalizedCode = o.code.replace(/\s+/g, "").toUpperCase();
+    return (outcomes.data ?? []).filter((o) => {
+      const normalizedCode = o.code.replace(/\s+/g, "").toUpperCase();
 
-    const matchesGrade =
-      grade === "10"
-        ? /^LO1\./.test(normalizedCode)
-        : /^LO2\./.test(normalizedCode);
+      const matchesGrade = grade === "10" ? /^LO1\./.test(normalizedCode) : /^LO2\./.test(normalizedCode);
 
-    return o.subjectId === subjectId && matchesGrade;
-  });
-}, [outcomes.data, subjectId, grade]);
+      return o.subjectId === subjectId && matchesGrade;
+    });
+  }, [outcomes.data, subjectId, grade]);
 
   const filteredRows = useMemo(() => {
     const list = data ?? [];
@@ -170,17 +167,11 @@ export function AdminResources({ me, showToast }: AdminViewProps) {
       {showForm && (
         <form
           onSubmit={handleSubmit}
-          className="space-y-4 rounded-2xl border border-borderSubtle bg-surface p-6 shadow-xs"
+          className="shadow-xs space-y-4 rounded-2xl border border-borderSubtle bg-surface p-6"
         >
           <div className="flex items-center justify-between border-b border-borderSubtle pb-3">
-            <h3 className="font-serif text-lg font-semibold text-ink">
-              {editing ? "Edit resource" : "New resource"}
-            </h3>
-            <button
-              type="button"
-              onClick={() => setShowForm(false)}
-              className="text-xs text-paperDim hover:text-ink"
-            >
+            <h3 className="font-serif text-lg font-semibold text-ink">{editing ? "Edit resource" : "New resource"}</h3>
+            <button type="button" onClick={() => setShowForm(false)} className="text-xs text-paperDim hover:text-ink">
               Cancel
             </button>
           </div>
@@ -254,7 +245,9 @@ export function AdminResources({ me, showToast }: AdminViewProps) {
                 id="res-title"
                 required
                 className="field-input"
-                placeholder={grade === "10" ? "e.g. LO1.2 Kinematics Formula Sheet" : "e.g. LO2.1 Electromagnetism Summary"}
+                placeholder={
+                  grade === "10" ? "e.g. LO1.2 Kinematics Formula Sheet" : "e.g. LO2.1 Electromagnetism Summary"
+                }
                 value={title}
                 onChange={(e) => setTitle(e.target.value)}
               />
@@ -366,23 +359,16 @@ export function AdminResources({ me, showToast }: AdminViewProps) {
         <div className="overflow-hidden rounded-xl border border-borderSubtle bg-surface">
           <ul className="divide-y divide-borderSubtle">
             {filteredRows.map((row) => (
-              <li
-                key={row.id}
-                className="flex flex-col gap-3 px-5 py-4 sm:flex-row sm:items-center sm:justify-between"
-              >
+              <li key={row.id} className="flex flex-col gap-3 px-5 py-4 sm:flex-row sm:items-center sm:justify-between">
                 <div className="min-w-0">
                   <div className="flex flex-wrap items-center gap-2">
                     <Badge tone="brand">Grade {row.grade}</Badge>
                     <span className="text-2xs font-medium text-paperDim">{row.subject}</span>
-                    {row.loCode && (
-                      <span className="font-mono text-2xs font-semibold text-ink">{row.loCode}</span>
-                    )}
+                    {row.loCode && <span className="font-mono text-2xs font-semibold text-ink">{row.loCode}</span>}
                     {!row.published && <Badge tone="neutral">Draft</Badge>}
                   </div>
                   <p className="mt-1 truncate text-sm font-semibold text-ink">{row.title}</p>
-                  {row.description && (
-                    <p className="mt-0.5 line-clamp-1 text-xs text-inkMuted">{row.description}</p>
-                  )}
+                  {row.description && <p className="mt-0.5 line-clamp-1 text-xs text-inkMuted">{row.description}</p>}
                 </div>
                 <div className="flex shrink-0 items-center gap-2">
                   <a

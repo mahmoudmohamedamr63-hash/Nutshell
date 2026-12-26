@@ -21,13 +21,7 @@ import { useToast } from "@/hooks/useToast";
 import { apiRequest, ApiError } from "@/lib/api";
 import type { AdminMe } from "@/lib/admin";
 import { PresidentOverview } from "@/components/admin/views/PresidentOverview";
-import {
-  ADMIN_VIEWS,
-  adminViewFromPathname,
-  adminViewHref,
-  OWNER_ONLY_VIEWS,
-  type AdminView,
-} from "@/lib/adminViews";
+import { ADMIN_VIEWS, adminViewFromPathname, adminViewHref, OWNER_ONLY_VIEWS, type AdminView } from "@/lib/adminViews";
 import { signOut } from "@/lib/auth";
 import { ROUTES } from "@/lib/routes";
 
@@ -136,9 +130,7 @@ export function AdminConsole() {
               ) : (
                 <AdminOverview me={me} onNavigate={navigate} onPending={setPendingCount} />
               ))}
-            {currentView === "outcomes" && (
-              <AdminOutcomes me={me} showToast={showToast} onNavigate={navigate} />
-            )}
+            {currentView === "outcomes" && <AdminOutcomes me={me} showToast={showToast} onNavigate={navigate} />}
             {currentView === "lessons" && <AdminLessons me={me} showToast={showToast} />}
             {currentView === "questions" && <AdminQuestionBank me={me} showToast={showToast} />}
             {currentView === "exams" && <AdminExams me={me} showToast={showToast} onNavigate={navigate} />}
@@ -176,7 +168,7 @@ function AccessMessage({ access, onRetry }: { access: Access; onRetry: () => voi
         )}
         {access === "denied" && (
           <>
-            <h1 className="font-serif mb-2 text-2xl font-semibold tracking-tight">This area is for administrators</h1>
+            <h1 className="mb-2 font-serif text-2xl font-semibold tracking-tight">This area is for administrators</h1>
             <p className="mb-6 text-sm text-paperDim">
               Your account does not have administrator access. If you applied to become one, you will get an email once
               the request is decided.
@@ -196,7 +188,7 @@ function AccessMessage({ access, onRetry }: { access: Access; onRetry: () => voi
         )}
         {access === "error" && (
           <>
-            <h1 className="font-serif mb-2 text-2xl font-semibold tracking-tight">Could not open the admin console</h1>
+            <h1 className="mb-2 font-serif text-2xl font-semibold tracking-tight">Could not open the admin console</h1>
             <p className="mb-6 text-sm text-paperDim">
               Check your connection and that the API is running, then try again.
             </p>

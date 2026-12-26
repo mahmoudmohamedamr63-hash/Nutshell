@@ -36,10 +36,7 @@ export default function SubjectPage({ params }: SubjectPageProps) {
 
   const unavailableContent = (
     <AppShell>
-      <PageHeader
-        title={subject.name}
-    
-      />
+      <PageHeader title={subject.name} />
       <section className="card-dark mx-auto max-w-3xl overflow-hidden rounded-2xl">
         <div className="relative flex h-56 w-full items-center justify-center border-b border-borderSubtle bg-surface px-8 py-6">
           <div className="h-full w-full max-w-sm">

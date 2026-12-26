@@ -1,13 +1,6 @@
 "use client";
 
-import {
-  createContext,
-  useCallback,
-  useContext,
-  useEffect,
-  useState,
-  type ReactNode,
-} from "react";
+import { createContext, useCallback, useContext, useEffect, useState, type ReactNode } from "react";
 import { apiRequest } from "@/lib/api";
 import type { CurrentUser } from "@/lib/mock/user";
 import { getInitials } from "@/lib/utils";
@@ -44,11 +37,7 @@ function mapUser(data: MeResponse): CurrentUser {
     name,
     firstName: name.split(/\s+/)[0],
     email: data.email ?? "",
-    grade: rawGrade
-      ? rawGrade.toLowerCase().startsWith("grade")
-        ? rawGrade
-        : `Grade ${rawGrade}`
-      : "",
+    grade: rawGrade ? (rawGrade.toLowerCase().startsWith("grade") ? rawGrade : `Grade ${rawGrade}`) : "",
     initials: getInitials(name),
   };
 }
@@ -73,11 +62,7 @@ export function CurrentUserProvider({ children }: { children: ReactNode }) {
     void refresh();
   }, [refresh]);
 
-  return (
-    <CurrentUserContext.Provider value={{ user, loading, refresh }}>
-      {children}
-    </CurrentUserContext.Provider>
-  );
+  return <CurrentUserContext.Provider value={{ user, loading, refresh }}>{children}</CurrentUserContext.Provider>;
 }
 
 export function useCurrentUser() {

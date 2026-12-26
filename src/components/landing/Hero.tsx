@@ -25,14 +25,7 @@ const QUICK_CHECK = {
   correctKey: "B",
 };
 
-const CORE_PILLS = [
-  "Physics",
-  "Mathematics",
-  "Chemistry",
-  "Biology",
-  "Mechanics",
-  "Geology",
-];
+const CORE_PILLS = ["Physics", "Mathematics", "Chemistry", "Biology", "Mechanics", "Geology"];
 
 export function Hero() {
   const { metrics } = usePlatformCatalog();
@@ -66,8 +59,7 @@ export function Hero() {
 
   useEffect(() => {
     const prefersReduced =
-      typeof window !== "undefined" &&
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
     let smoothP = -1;
     let lastTime = 0;
@@ -110,11 +102,11 @@ export function Hero() {
       const idleRot = prefersReduced ? 0 : Math.cos(time * 0.0011) * 1.6;
 
       // Scroll sub-ranges
-      const introOut = smoothstep(range(smoothP, 0.06, 0.30));
+      const introOut = smoothstep(range(smoothP, 0.06, 0.3));
       const moveCenter = easeOutCubic(range(smoothP, 0.03, 0.42));
       const crackT = smoothstep(range(smoothP, 0.32, 0.58));
-      const cardsT1 = easeOutCubic(range(smoothP, 0.50, 0.74));
-      const cardsT2 = easeOutCubic(range(smoothP, 0.56, 0.80));
+      const cardsT1 = easeOutCubic(range(smoothP, 0.5, 0.74));
+      const cardsT2 = easeOutCubic(range(smoothP, 0.56, 0.8));
       const cardsT3 = easeOutCubic(range(smoothP, 0.62, 0.86));
       const openTitleT = smoothstep(range(smoothP, 0.46, 0.66));
 
@@ -233,7 +225,7 @@ export function Hero() {
         progressBarRef.current.style.transform = `scaleX(${clamp(smoothP)})`;
       }
 
-      const activePhase = smoothP < 0.30 ? 0 : smoothP < 0.58 ? 1 : 2;
+      const activePhase = smoothP < 0.3 ? 0 : smoothP < 0.58 ? 1 : 2;
       phaseLabelRefs.current.forEach((el, idx) => {
         if (!el) return;
         el.dataset.active = idx === activePhase ? "true" : "false";
@@ -251,12 +243,8 @@ export function Hero() {
       {/* =================================================================== */}
       {/* DESKTOP (lg+): Pinned 3D Cracking Walnut Scroll-Choreographed Stage */}
       {/* =================================================================== */}
-      <div
-        ref={stageRunwayRef}
-        className="relative hidden lg:block"
-        style={{ height: "255svh" }}
-      >
-        <div className="bg-swiss-grid sticky top-0 flex h-screen-s w-full items-center justify-center overflow-hidden">
+      <div ref={stageRunwayRef} className="relative hidden lg:block" style={{ height: "255svh" }}>
+        <div className="bg-swiss-grid h-screen-s sticky top-0 flex w-full items-center justify-center overflow-hidden">
           {/* Giant editorial watermark behind the 3D walnut */}
           <div
             ref={watermarkRef}
@@ -272,15 +260,12 @@ export function Hero() {
           {/* Top-center caption that glides in once the walnut cracks open */}
           <div
             ref={openHeadlineRef}
-            className="pointer-events-none absolute top-24 left-1/2 z-20 -translate-x-1/2 text-center will-change-transform"
+            className="pointer-events-none absolute left-1/2 top-24 z-20 -translate-x-1/2 text-center will-change-transform"
             style={{ opacity: 0 }}
           >
-            <p className="text-2xs font-semibold uppercase tracking-[0.22em] text-brand">
-              Inside Every Concept
-            </p>
+            <p className="text-2xs font-semibold uppercase tracking-[0.22em] text-brand">Inside Every Concept</p>
             <h2 className="mt-1.5 font-serif text-3xl font-semibold tracking-tight text-ink xl:text-4xl">
-              Crack open the shell.{" "}
-              <span className="italic font-normal text-brand">See how it works.</span>
+              Crack open the shell. <span className="font-normal italic text-brand">See how it works.</span>
             </h2>
           </div>
 
@@ -290,20 +275,18 @@ export function Hero() {
             className="relative z-20 mx-auto grid w-full max-w-page grid-cols-12 items-center px-8 will-change-transform"
           >
             <div className="col-span-6 pr-6">
-              <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-borderSubtle bg-surface/90 px-3.5 py-1.5 text-xs font-medium text-brand shadow-xs">
+              <div className="shadow-xs mb-4 inline-flex items-center gap-2 rounded-full border border-borderSubtle bg-surface/90 px-3.5 py-1.5 text-xs font-medium text-brand">
                 <span className="h-1.5 w-1.5 rounded-full bg-brand" />
                 Grade 10 &amp; 11 Egyptian STEM Curriculum
               </div>
 
               <h1 className="font-serif text-5xl font-semibold leading-[1.04] tracking-tight text-ink xl:text-[4.25rem]">
-                Everything in a{" "}
-                <span className="italic font-normal text-brand">Nutshell.</span>
+                Everything in a <span className="font-normal italic text-brand">Nutshell.</span>
               </h1>
 
               <p className="mt-6 max-w-xl text-base leading-relaxed text-inkMuted">
-                A structured, visual platform for physics, mathematics, chemistry, and
-                biology. Focused learning objectives crafted like real laboratory
-                notebooks for deep comprehension and deliberate practice.
+                A structured, visual platform for physics, mathematics, chemistry, and biology. Focused learning
+                objectives crafted like real laboratory notebooks for deep comprehension and deliberate practice.
               </p>
 
               <div className="mt-8 flex flex-wrap items-center gap-3.5">
@@ -317,19 +300,19 @@ export function Hero() {
 
               <div className="mt-10 grid max-w-md grid-cols-3 gap-6 border-t border-borderSubtle pt-6">
                 <div>
-                  <p className="font-serif text-2xl font-semibold text-ink tabular-nums">
+                  <p className="font-serif text-2xl font-semibold tabular-nums text-ink">
                     <AnimatedNumber value={metrics.totalSubjects} duration={1400} delay={150} immediate />
                   </p>
                   <p className="mt-0.5 text-xs text-paperDim">Core subjects</p>
                 </div>
                 <div className="border-l border-borderSubtle pl-6">
-                  <p className="font-serif text-2xl font-semibold text-ink tabular-nums">
+                  <p className="font-serif text-2xl font-semibold tabular-nums text-ink">
                     <AnimatedNumber value={metrics.totalObjectives} suffix="+" duration={1550} delay={240} immediate />
                   </p>
                   <p className="mt-0.5 text-xs text-paperDim">Learning outcomes</p>
                 </div>
                 <div className="border-l border-borderSubtle pl-6">
-                  <p className="font-serif text-2xl font-semibold text-ink tabular-nums">
+                  <p className="font-serif text-2xl font-semibold tabular-nums text-ink">
                     <AnimatedNumber value={metrics.totalQuestions} suffix="+" duration={1650} delay={330} immediate />
                   </p>
                   <p className="mt-0.5 text-xs text-paperDim">Verified questions</p>
@@ -376,15 +359,7 @@ export function Hero() {
                   strokeWidth="1"
                   strokeDasharray="4 6"
                 />
-                <circle
-                  cx="210"
-                  cy="210"
-                  r="158"
-                  fill="none"
-                  stroke="#C97D32"
-                  strokeOpacity="0.32"
-                  strokeWidth="1"
-                />
+                <circle cx="210" cy="210" r="158" fill="none" stroke="#C97D32" strokeOpacity="0.32" strokeWidth="1" />
                 <line x1="210" y1="14" x2="210" y2="32" stroke="#8A1F18" strokeOpacity="0.45" strokeWidth="1.2" />
                 <line x1="210" y1="388" x2="210" y2="406" stroke="#8A1F18" strokeOpacity="0.45" strokeWidth="1.2" />
                 <line x1="14" y1="210" x2="32" y2="210" stroke="#8A1F18" strokeOpacity="0.45" strokeWidth="1.2" />
@@ -439,7 +414,7 @@ export function Hero() {
             {/* Card 01 (Top-Left): Concept Brief & Vector Diagram */}
             <div
               ref={cardLeftTopRef}
-              className="absolute top-[22%] left-8 w-[290px] rounded-xl border border-borderSubtle bg-surface/95 p-4 shadow-md backdrop-blur-sm xl:w-[320px] will-change-transform"
+              className="absolute left-8 top-[22%] w-[290px] rounded-xl border border-borderSubtle bg-surface/95 p-4 shadow-md backdrop-blur-sm will-change-transform xl:w-[320px]"
               style={{ opacity: 0, pointerEvents: "none" }}
             >
               <div className="flex items-center justify-between border-b border-borderSubtle pb-2.5">
@@ -450,9 +425,7 @@ export function Hero() {
                   {QUICK_CHECK.lesson}
                 </span>
               </div>
-              <p className="mt-2.5 font-serif text-base font-semibold text-ink">
-                {QUICK_CHECK.title}
-              </p>
+              <p className="mt-2.5 font-serif text-base font-semibold text-ink">{QUICK_CHECK.title}</p>
               <div className="bg-swiss-grid-sm mt-3 flex items-center justify-center rounded-lg border border-borderSubtle px-3 py-3">
                 <svg
                   viewBox="0 0 320 120"
@@ -461,34 +434,45 @@ export function Hero() {
                   aria-label="Rotational inertia and angular momentum diagram"
                 >
                   <ellipse cx="160" cy="68" rx="64" ry="20" fill="#ffffff" stroke="#1a110e" strokeWidth="1.5" />
-                  <ellipse cx="160" cy="68" rx="38" ry="11" fill="none" stroke="#6b5b50" strokeWidth="1" strokeDasharray="3 3" />
+                  <ellipse
+                    cx="160"
+                    cy="68"
+                    rx="38"
+                    ry="11"
+                    fill="none"
+                    stroke="#6b5b50"
+                    strokeWidth="1"
+                    strokeDasharray="3 3"
+                  />
                   <line x1="160" y1="110" x2="160" y2="16" stroke="#1a110e" strokeWidth="1.7" />
                   <polygon points="160,10 155,20 165,20" fill="#8a1f18" />
                   <path d="M 136 34 C 148 27, 172 27, 184 34" fill="none" stroke="#8a1f18" strokeWidth="1.5" />
                   <polygon points="187,36 178,29 180,38" fill="#8a1f18" />
-                  <text x="171" y="20" fontSize="13" fontStyle="italic" fontFamily="Georgia, serif" fill="#8a1f18">L</text>
-                  <text x="192" y="38" fontSize="12" fontStyle="italic" fontFamily="Georgia, serif" fill="#1a110e">ω</text>
-                  <text x="232" y="72" fontSize="12" fontStyle="italic" fontFamily="Georgia, serif" fill="#4d3f37">τ = r × F</text>
+                  <text x="171" y="20" fontSize="13" fontStyle="italic" fontFamily="Georgia, serif" fill="#8a1f18">
+                    L
+                  </text>
+                  <text x="192" y="38" fontSize="12" fontStyle="italic" fontFamily="Georgia, serif" fill="#1a110e">
+                    ω
+                  </text>
+                  <text x="232" y="72" fontSize="12" fontStyle="italic" fontFamily="Georgia, serif" fill="#4d3f37">
+                    τ = r × F
+                  </text>
                 </svg>
               </div>
-              <p className="mt-2.5 text-xs leading-relaxed text-inkMuted">
-                {QUICK_CHECK.note}
-              </p>
+              <p className="mt-2.5 text-xs leading-relaxed text-inkMuted">{QUICK_CHECK.note}</p>
             </div>
 
             {/* Card 02 (Bottom-Left): Curriculum Coverage */}
             <div
               ref={cardLeftBottomRef}
-              className="absolute bottom-[14%] left-8 w-[290px] rounded-xl border border-borderSubtle bg-surface/95 p-4 shadow-md backdrop-blur-sm xl:w-[320px] will-change-transform"
+              className="absolute bottom-[14%] left-8 w-[290px] rounded-xl border border-borderSubtle bg-surface/95 p-4 shadow-md backdrop-blur-sm will-change-transform xl:w-[320px]"
               style={{ opacity: 0, pointerEvents: "none" }}
             >
               <div className="flex items-center justify-between">
                 <span className="text-2xs font-semibold uppercase tracking-[0.16em] text-brand">
                   02 · Structured Track
                 </span>
-                <span className="text-xs font-medium text-paperDim tabular-nums">
-                  {metrics.totalSubjects} Subjects
-                </span>
+                <span className="text-xs font-medium tabular-nums text-paperDim">{metrics.totalSubjects} Subjects</span>
               </div>
               <div className="mt-3 flex flex-wrap gap-1.5">
                 {CORE_PILLS.map((subj) => (
@@ -508,7 +492,7 @@ export function Hero() {
             {/* Card 03 (Right): Live Interactive Quick Check */}
             <div
               ref={cardRightRef}
-              className="absolute top-[25%] right-8 w-[330px] rounded-xl border border-borderSubtle border-t-2 border-t-brand bg-surface/95 p-5 shadow-md backdrop-blur-sm xl:w-[365px] will-change-transform"
+              className="absolute right-8 top-[25%] w-[330px] rounded-xl border border-t-2 border-borderSubtle border-t-brand bg-surface/95 p-5 shadow-md backdrop-blur-sm will-change-transform xl:w-[365px]"
               style={{ opacity: 0, pointerEvents: "none" }}
             >
               <div className="flex items-center justify-between border-b border-borderSubtle pb-2.5">
@@ -518,9 +502,7 @@ export function Hero() {
                 <span className="text-xs text-paperDim">Try it now</span>
               </div>
 
-              <p className="mt-3 text-sm font-medium leading-snug text-ink">
-                {QUICK_CHECK.question}
-              </p>
+              <p className="mt-3 text-sm font-medium leading-snug text-ink">{QUICK_CHECK.question}</p>
 
               <div className="mt-3 space-y-2">
                 {QUICK_CHECK.options.map((opt) => {
@@ -551,15 +533,13 @@ export function Hero() {
                           className={cn(
                             "flex h-4 w-4 shrink-0 items-center justify-center rounded-full border",
                             showCorrect
-                              ? "border-sage bg-sage text-white option-check-pop"
+                              ? "option-check-pop border-sage bg-sage text-white"
                               : active
-                                ? "border-brand bg-brand text-white option-check-pop"
+                                ? "option-check-pop border-brand bg-brand text-white"
                                 : "border-borderSubtle bg-surface"
                           )}
                         >
-                          {(active || showCorrect) && (
-                            <span className="h-1.5 w-1.5 rounded-full bg-white" />
-                          )}
+                          {(active || showCorrect) && <span className="h-1.5 w-1.5 rounded-full bg-white" />}
                         </span>
                         <span>{opt.label}</span>
                       </span>
@@ -591,7 +571,7 @@ export function Hero() {
           </div>
 
           {/* Bottom 3-Stage Editorial Progress Rail + Scroll Cue */}
-          <div className="pointer-events-none absolute right-0 bottom-6 left-0 z-30 mx-auto flex max-w-page items-end justify-between px-8">
+          <div className="pointer-events-none absolute bottom-6 left-0 right-0 z-30 mx-auto flex max-w-page items-end justify-between px-8">
             <div className="flex items-center gap-6">
               {["01 The Shell", "02 Crack Open", "03 Inside Nutshell"].map((label, idx) => (
                 <span
@@ -630,7 +610,7 @@ export function Hero() {
       {/* =================================================================== */}
       {/* MOBILE / TABLET (< lg): Crisp Interactive Walnut Showcase + Quick Check */}
       {/* =================================================================== */}
-      <div className="bg-swiss-grid relative pt-28 pb-16 sm:pt-32 sm:pb-20 lg:hidden">
+      <div className="bg-swiss-grid relative pb-16 pt-28 sm:pb-20 sm:pt-32 lg:hidden">
         <div className="mx-auto max-w-page px-5 sm:px-8">
           <div className="inline-flex items-center gap-2 rounded-full border border-borderSubtle bg-surface px-3 py-1 text-xs font-medium text-brand">
             <span className="h-1.5 w-1.5 rounded-full bg-brand" />
@@ -638,13 +618,12 @@ export function Hero() {
           </div>
 
           <h1 className="mt-4 font-serif text-4xl font-semibold leading-[1.06] tracking-tight text-ink sm:text-5xl">
-            Everything in a{" "}
-            <span className="italic font-normal text-brand">Nutshell.</span>
+            Everything in a <span className="font-normal italic text-brand">Nutshell.</span>
           </h1>
 
           <p className="mt-5 max-w-xl text-base leading-relaxed text-inkMuted">
-            A structured, visual platform for physics, mathematics, chemistry, and biology.
-            Focused learning objectives designed like real laboratory notebooks.
+            A structured, visual platform for physics, mathematics, chemistry, and biology. Focused learning objectives
+            designed like real laboratory notebooks.
           </p>
 
           <div className="mt-7 flex flex-wrap items-center gap-3">
@@ -686,23 +665,21 @@ export function Hero() {
             <button
               type="button"
               onClick={() => setMobileCracked((v) => !v)}
-              className="mt-2 rounded-full border border-borderSubtle bg-surface px-3.5 py-1 text-xs font-medium text-brand shadow-xs"
+              className="shadow-xs mt-2 rounded-full border border-borderSubtle bg-surface px-3.5 py-1 text-xs font-medium text-brand"
             >
               {mobileCracked ? "Tap to close shell" : "Tap to crack open"}
             </button>
           </div>
 
           {/* Mobile Quick Check Card */}
-          <div className="rounded-xl border border-borderSubtle border-t-2 border-t-brand bg-surface p-5 shadow-sm">
+          <div className="rounded-xl border border-t-2 border-borderSubtle border-t-brand bg-surface p-5 shadow-sm">
             <div className="flex flex-wrap items-center justify-between gap-2 border-b border-borderSubtle pb-3">
               <span className="text-xs font-medium text-paperDim">{QUICK_CHECK.module}</span>
               <span className="rounded-md bg-sageBg px-2.5 py-1 text-xs font-medium text-sage">
                 {QUICK_CHECK.lesson}
               </span>
             </div>
-            <p className="mt-3 text-sm font-medium leading-snug text-ink">
-              {QUICK_CHECK.question}
-            </p>
+            <p className="mt-3 text-sm font-medium leading-snug text-ink">{QUICK_CHECK.question}</p>
             <div className="mt-3 space-y-2">
               {QUICK_CHECK.options.map((opt) => {
                 const active = selected === opt.key;

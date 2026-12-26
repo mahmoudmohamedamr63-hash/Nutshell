@@ -12,17 +12,15 @@ export default function NotFound() {
 
       <main id="main-content" className="relative z-10 flex flex-1 items-center justify-center p-6">
         <div className="w-full max-w-lg rounded-2xl border border-borderSubtle bg-surface px-8 py-12 text-center shadow-card">
-          <p className="font-mono text-xs font-semibold uppercase tracking-[0.22em] text-brand">
-            Error 404
-          </p>
+          <p className="font-mono text-xs font-semibold uppercase tracking-[0.22em] text-brand">Error 404</p>
 
           <h1 className="mt-3 font-serif text-4xl font-semibold leading-tight tracking-tight text-ink sm:text-5xl">
-            Page not <span className="italic font-normal text-brand">found.</span>
+            Page not <span className="font-normal italic text-brand">found.</span>
           </h1>
 
           <p className="mx-auto mt-4 max-w-sm text-sm leading-relaxed text-inkMuted">
-            The page you are looking for doesn&rsquo;t exist or has been moved. Head back to your
-            dashboard or pick a subject to continue studying.
+            The page you are looking for doesn&rsquo;t exist or has been moved. Head back to your dashboard or pick a
+            subject to continue studying.
           </p>
 
           <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">

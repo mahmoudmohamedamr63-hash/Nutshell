@@ -33,12 +33,7 @@ export default function EventsPage() {
         title="Events & Workshops"
         description="Upcoming review sessions, live problem-solving seminars, and curriculum announcements."
         action={
-          <SegmentedControl
-            options={FILTERS}
-            value={filter}
-            onChange={setFilter}
-            label="Filter events by subject"
-          />
+          <SegmentedControl options={FILTERS} value={filter} onChange={setFilter} label="Filter events by subject" />
         }
       />
 

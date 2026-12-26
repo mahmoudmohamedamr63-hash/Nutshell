@@ -29,7 +29,9 @@ export default function SubjectsPage() {
             {next ? (
               <>
                 <div>
-                  <p className="text-xs text-paperDim">{data && data.stats.conceptsCompleted > 0 ? "Continue learning" : "Start learning"}</p>
+                  <p className="text-xs text-paperDim">
+                    {data && data.stats.conceptsCompleted > 0 ? "Continue learning" : "Start learning"}
+                  </p>
                   <h2 className="mt-2 text-3xl font-semibold tracking-tight">{next.subject}</h2>
                   <p className="mt-2 text-caption text-paperDim">
                     {next.lo}, {next.title}

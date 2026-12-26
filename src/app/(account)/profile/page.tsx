@@ -1,4 +1,3 @@
-
 "use client";
 
 import { FormEvent, useEffect, useState } from "react";
@@ -36,12 +35,7 @@ export default function ProfilePage() {
 
       showToast("Profile updated", "success");
     } catch (err) {
-      showToast(
-        err instanceof ApiError
-          ? err.message
-          : "Couldn't save your profile. Try again.",
-        "error"
-      );
+      showToast(err instanceof ApiError ? err.message : "Couldn't save your profile. Try again.", "error");
     } finally {
       setIsSaving(false);
     }
@@ -59,10 +53,7 @@ export default function ProfilePage() {
         }
       />
 
-      <section
-        className="card-dark reveal mb-8 flex items-center gap-5 rounded-2xl p-6 sm:p-8"
-        aria-label="Summary"
-      >
+      <section className="card-dark reveal mb-8 flex items-center gap-5 rounded-2xl p-6 sm:p-8" aria-label="Summary">
         <div
           className="flex h-16 w-16 shrink-0 items-center justify-center rounded-full bg-sand text-2xl font-semibold text-inkDark"
           aria-hidden="true"
@@ -71,20 +62,13 @@ export default function ProfilePage() {
         </div>
 
         <div className="min-w-0">
-          <h2 className="truncate text-3xl font-semibold tracking-tight">
-            {user.name}
-          </h2>
+          <h2 className="truncate text-3xl font-semibold tracking-tight">{user.name}</h2>
           <p className="truncate text-sm text-inkMuted">{user.email}</p>
-          <p className="mt-1 text-xs font-medium text-brandSoft">
-            {user.grade}
-          </p>
+          <p className="mt-1 text-xs font-medium text-brandSoft">{user.grade}</p>
         </div>
       </section>
 
-      <form
-        onSubmit={handleSubmit}
-        className="card-dark reveal space-y-5 rounded-2xl p-6 sm:p-8"
-      >
+      <form onSubmit={handleSubmit} className="card-dark reveal space-y-5 rounded-2xl p-6 sm:p-8">
         <h2 className="text-2xl font-semibold">Personal details</h2>
 
         <div>
@@ -119,26 +103,15 @@ export default function ProfilePage() {
         <div>
           <span className="field-label">Academic grade</span>
           <p className="text-sm text-inkMuted">{user.grade}</p>
-          <p className="field-hint">
-            Contact your school administrator to change your grade.
-          </p>
+          <p className="field-hint">Contact your school administrator to change your grade.</p>
         </div>
 
-        <Button
-          type="submit"
-          variant="primary"
-          isLoading={isSaving}
-          loadingLabel="Saving…"
-        >
+        <Button type="submit" variant="primary" isLoading={isSaving} loadingLabel="Saving…">
           Save changes
         </Button>
       </form>
 
-      <Toast
-        message={toast.message}
-        variant={toast.variant}
-        visible={toast.visible}
-      />
+      <Toast message={toast.message} variant={toast.variant} visible={toast.visible} />
     </>
   );
 }

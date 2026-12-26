@@ -113,7 +113,7 @@ const PHYSICS: Course = {
   objectiveDescription:
     "Analyze inertial frames, resolve two-dimensional forces on horizontal and inclined surfaces, and apply Newton's three laws of motion.",
   assessment: { id: "physics-newton", label: "Objective quiz" },
-  completedByDefault: [ ],
+  completedByDefault: [],
   concepts: [
     {
       id: "first-law",

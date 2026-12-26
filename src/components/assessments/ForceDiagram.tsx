@@ -142,11 +142,43 @@ export function ForceDiagram({ figure = "force-angle" }: ForceDiagramProps) {
         {[42, 72, 102, 218, 248, 278].map((cx) => (
           <g key={cx}>
             <circle cx={cx} cy="56" r="8" className="fill-brand/35 stroke-brandSoft" strokeWidth="1.75" />
-            <line x1={cx - 3} y1="64" x2={cx - 3} y2="94" stroke="currentColor" strokeOpacity="0.45" strokeWidth="1.5" />
-            <line x1={cx + 3} y1="64" x2={cx + 3} y2="94" stroke="currentColor" strokeOpacity="0.45" strokeWidth="1.5" />
+            <line
+              x1={cx - 3}
+              y1="64"
+              x2={cx - 3}
+              y2="94"
+              stroke="currentColor"
+              strokeOpacity="0.45"
+              strokeWidth="1.5"
+            />
+            <line
+              x1={cx + 3}
+              y1="64"
+              x2={cx + 3}
+              y2="94"
+              stroke="currentColor"
+              strokeOpacity="0.45"
+              strokeWidth="1.5"
+            />
             <circle cx={cx} cy="144" r="8" className="fill-brand/35 stroke-brandSoft" strokeWidth="1.75" />
-            <line x1={cx - 3} y1="136" x2={cx - 3} y2="106" stroke="currentColor" strokeOpacity="0.45" strokeWidth="1.5" />
-            <line x1={cx + 3} y1="136" x2={cx + 3} y2="106" stroke="currentColor" strokeOpacity="0.45" strokeWidth="1.5" />
+            <line
+              x1={cx - 3}
+              y1="136"
+              x2={cx - 3}
+              y2="106"
+              stroke="currentColor"
+              strokeOpacity="0.45"
+              strokeWidth="1.5"
+            />
+            <line
+              x1={cx + 3}
+              y1="136"
+              x2={cx + 3}
+              y2="106"
+              stroke="currentColor"
+              strokeOpacity="0.45"
+              strokeWidth="1.5"
+            />
           </g>
         ))}
 
@@ -175,15 +207,7 @@ export function ForceDiagram({ figure = "force-angle" }: ForceDiagramProps) {
           strokeWidth="2"
         />
 
-        <line
-          x1="160"
-          y1="22"
-          x2="160"
-          y2="178"
-          className="stroke-brandSoft"
-          strokeWidth="2"
-          strokeDasharray="4 4"
-        />
+        <line x1="160" y1="22" x2="160" y2="178" className="stroke-brandSoft" strokeWidth="2" strokeDasharray="4 4" />
         <circle cx="160" cy="28" r="4" className="fill-brandSoft" />
         <circle cx="160" cy="100" r="4" fill="currentColor" />
         <circle cx="160" cy="172" r="4" className="fill-brandSoft" />
@@ -235,11 +259,7 @@ export function ForceDiagram({ figure = "force-angle" }: ForceDiagramProps) {
       >
         <line x1="30" y1="155" x2="290" y2="155" stroke="currentColor" strokeOpacity="0.35" strokeWidth="2" />
         <line x1="50" y1="30" x2="50" y2="170" stroke="currentColor" strokeOpacity="0.35" strokeWidth="2" />
-        <path
-          d="M 50 155 Q 160 -25, 270 155 Z"
-          className="fill-brand/25 stroke-brandSoft"
-          strokeWidth="2.5"
-        />
+        <path d="M 50 155 Q 160 -25, 270 155 Z" className="fill-brand/25 stroke-brandSoft" strokeWidth="2.5" />
         <text x="46" y="172" fontSize="11" fill="currentColor" fillOpacity="0.7">
           0
         </text>
@@ -261,9 +281,25 @@ export function ForceDiagram({ figure = "force-angle" }: ForceDiagramProps) {
         aria-label="Horizontal projectile launched from a cliff showing constant horizontal velocity vector vx"
         className="h-full w-full"
       >
-        <rect x="25" y="45" width="45" height="125" fill="currentColor" fillOpacity="0.1" stroke="currentColor" strokeOpacity="0.4" />
+        <rect
+          x="25"
+          y="45"
+          width="45"
+          height="125"
+          fill="currentColor"
+          fillOpacity="0.1"
+          stroke="currentColor"
+          strokeOpacity="0.4"
+        />
         <line x1="25" y1="170" x2="295" y2="170" stroke="currentColor" strokeOpacity="0.35" strokeWidth="2" />
-        <path d="M 70 45 Q 185 45, 265 170" fill="none" stroke="currentColor" strokeOpacity="0.5" strokeDasharray="5 4" strokeWidth="2" />
+        <path
+          d="M 70 45 Q 185 45, 265 170"
+          fill="none"
+          stroke="currentColor"
+          strokeOpacity="0.5"
+          strokeDasharray="5 4"
+          strokeWidth="2"
+        />
         <circle cx="70" cy="45" r="5" className="fill-brandSoft" />
         <line x1="70" y1="45" x2="120" y2="45" className="stroke-brandSoft" strokeWidth="2.5" />
         <circle cx="165" cy="78" r="5" className="fill-brandSoft" />

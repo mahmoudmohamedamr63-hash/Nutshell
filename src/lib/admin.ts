@@ -1,17 +1,11 @@
 import type { OptionKey } from "@/lib/mock/assessments";
-import type {
-  ConceptResource,
-  LearningOutcomeRecord,
-  QuestionFigureKey,
-  QuestionType,
-} from "@/lib/models";
+import type { ConceptResource, LearningOutcomeRecord, QuestionFigureKey, QuestionType } from "@/lib/models";
 
 /**
  * Shapes exchanged with the administrator API (see backend/admin.py and docs/backend-integration.md).
  * Extended with optional metadata fields so the frontend supports rich question types, learning outcomes,
  * resources, and unified student/admin previews while remaining 100% compatible with the backend schema.
  */
-
 
 export interface SubjectRef {
   id: number;
@@ -20,7 +14,6 @@ export interface SubjectRef {
   featuredLoTitle?: string;
   featuredSummary?: string;
 }
-
 
 /** GET /subjects: public, used by the sign-up form. `full` means the subject already has its maximum administrators. */
 export interface SubjectInfo extends SubjectRef {

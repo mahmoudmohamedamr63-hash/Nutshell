@@ -85,20 +85,20 @@ export default function TakeAssessmentPage() {
     apiRequest<LiveAssessmentDetail>(`/assessments/${encodeURIComponent(params.examId)}`)
       .then((data) => {
         if (cancelled) return;
-        
-const mappedQuestions: ExamQuestion[] = (data.questions ?? []).map((q) => ({
-  id: String(q.id),
-  lo: q.lo,
-  prompt: q.prompt,
-  options: (q.options ?? [])
-    .filter((option) => ["A", "B", "C", "D"].includes(option.key))
-    .map((option) => ({
-      key: option.key as "A" | "B" | "C" | "D",
-      label: option.label,
-    })),
-  correctKey: "A",
-  explanation: "",
-}));
+
+        const mappedQuestions: ExamQuestion[] = (data.questions ?? []).map((q) => ({
+          id: String(q.id),
+          lo: q.lo,
+          prompt: q.prompt,
+          options: (q.options ?? [])
+            .filter((option) => ["A", "B", "C", "D"].includes(option.key))
+            .map((option) => ({
+              key: option.key as "A" | "B" | "C" | "D",
+              label: option.label,
+            })),
+          correctKey: "A",
+          explanation: "",
+        }));
 
         if (mappedQuestions.length === 0) {
           setLiveExam(null);
@@ -276,33 +276,28 @@ function ExamSession({ exam, questions, isLive, onRetake }: ExamSessionProps) {
     if (isLive) {
       setSubmitting(true);
       try {
-        const res = await apiRequest<LiveSubmitResponse>(
-          `/assessments/${encodeURIComponent(exam.id)}/submit`,
-          {
-            method: "POST",
-            body: { answers },
-          }
-        );
+        const res = await apiRequest<LiveSubmitResponse>(`/assessments/${encodeURIComponent(exam.id)}/submit`, {
+          method: "POST",
+          body: { answers },
+        });
         const reviewMap = new Map(res.review.map((r) => [String(r.questionId), r]));
         setGradedQuestions(
-  questions.map((q) => {
-    const item = reviewMap.get(String(q.id));
+          questions.map((q) => {
+            const item = reviewMap.get(String(q.id));
 
-    if (!item) return q;
+            if (!item) return q;
 
-    const validKeys = ["A", "B", "C", "D"] as const;
+            const validKeys = ["A", "B", "C", "D"] as const;
 
-    const correctKey = validKeys.find(
-      (key) => key === item.correctKey
-    );
+            const correctKey = validKeys.find((key) => key === item.correctKey);
 
-    return {
-      ...q,
-      correctKey: correctKey ?? q.correctKey,
-      explanation: item.explanation,
-    };
-  })
-);
+            return {
+              ...q,
+              correctKey: correctKey ?? q.correctKey,
+              explanation: item.explanation,
+            };
+          })
+        );
       } catch {
         setSubmitting(false);
         setSubmitError("Could not submit your assessment. Check your connection and try again.");
@@ -413,7 +408,10 @@ function ExamSession({ exam, questions, isLive, onRetake }: ExamSessionProps) {
       {view === "question" ? (
         <main id="main-content" className="mx-auto mt-10 max-w-5xl px-5 sm:px-8">
           {submitError && (
-            <div role="alert" className="mb-6 rounded-xl border border-clay/35 bg-clay/10 px-4 py-3 text-sm text-claySoft">
+            <div
+              role="alert"
+              className="mb-6 rounded-xl border border-clay/35 bg-clay/10 px-4 py-3 text-sm text-claySoft"
+            >
               {submitError}
             </div>
           )}
@@ -493,7 +491,10 @@ function ExamSession({ exam, questions, isLive, onRetake }: ExamSessionProps) {
               <div className={cn("w-full space-y-4", hasVisual && "lg:col-span-7 lg:col-start-1 lg:row-start-2")}>
                 {(qType === "numeric" || qType === "short_text") && (
                   <div className="rounded-xl border border-borderSubtle bg-inkDark p-4">
-                    <label htmlFor={`direct-input-${question.id}`} className="mb-2 block text-xs font-medium text-inkMuted">
+                    <label
+                      htmlFor={`direct-input-${question.id}`}
+                      className="mb-2 block text-xs font-medium text-inkMuted"
+                    >
                       {qType === "numeric"
                         ? "Enter numeric value (or select the matching option below)"
                         : "Enter short text response (or select the matching option below)"}
@@ -534,8 +535,8 @@ function ExamSession({ exam, questions, isLive, onRetake }: ExamSessionProps) {
             </Button>
 
             <span className="hidden text-2xs text-paperDim sm:inline">
-              Keys: <strong className="text-inkMuted">A–D</strong> or <strong className="text-inkMuted">1–4</strong> to answer ·{" "}
-              <strong className="text-inkMuted">←/→</strong> to navigate
+              Keys: <strong className="text-inkMuted">A–D</strong> or <strong className="text-inkMuted">1–4</strong> to
+              answer · <strong className="text-inkMuted">←/→</strong> to navigate
             </span>
 
             {isLast ? (

@@ -39,7 +39,6 @@ interface BackendStatsPayload {
   avgConceptMinutes?: number;
 }
 
-
 function emptyLiveMetrics(subjectCount: number): PlatformMetrics {
   return {
     totalSubjects: subjectCount,
@@ -61,7 +60,6 @@ function emptyLiveMetrics(subjectCount: number): PlatformMetrics {
     weeklyTargetHours: 0,
   };
 }
-
 
 function buildLiveSearchItems(subjects: LiveSubject[]): CatalogSearchItem[] {
   return [
@@ -149,9 +147,7 @@ export function usePlatformCatalog(): PlatformCatalog & { refresh: () => Promise
       let mergedSubjects: LiveSubject[] = base.subjects;
       if (remoteSubjects && remoteSubjects.length > 0) {
         mergedSubjects = remoteSubjects.map((rs, idx) => {
-          const existing = base.subjects.find(
-            (s) => s.id === rs.id || s.name.toLowerCase() === rs.name.toLowerCase()
-          );
+          const existing = base.subjects.find((s) => s.id === rs.id || s.name.toLowerCase() === rs.name.toLowerCase());
           const asset = getSubjectAsset(rs.name);
           return {
             id: rs.id ?? existing?.id ?? idx + 1,
@@ -184,56 +180,48 @@ export function usePlatformCatalog(): PlatformCatalog & { refresh: () => Promise
         typeof remoteStats?.totalConcepts === "number"
           ? remoteStats.totalConcepts
           : mergedSubjects.reduce((sum, s) => sum + s.concepts, 0);
-      const totalObjectives =
-        typeof remoteStats?.totalObjectives === "number" ? remoteStats.totalObjectives : 0;
-      const totalQuestions =
-        typeof remoteStats?.totalQuestions === "number" ? remoteStats.totalQuestions : 0;
-      const totalAssessments =
-        typeof remoteStats?.totalAssessments === "number" ? remoteStats.totalAssessments : 0;
-      const totalResources =
-        typeof remoteStats?.totalResources === "number" ? remoteStats.totalResources : 0;
-      const avgConceptMinutes =
-        typeof remoteStats?.avgConceptMinutes === "number" ? remoteStats.avgConceptMinutes : 0;
+      const totalObjectives = typeof remoteStats?.totalObjectives === "number" ? remoteStats.totalObjectives : 0;
+      const totalQuestions = typeof remoteStats?.totalQuestions === "number" ? remoteStats.totalQuestions : 0;
+      const totalAssessments = typeof remoteStats?.totalAssessments === "number" ? remoteStats.totalAssessments : 0;
+      const totalResources = typeof remoteStats?.totalResources === "number" ? remoteStats.totalResources : 0;
+      const avgConceptMinutes = typeof remoteStats?.avgConceptMinutes === "number" ? remoteStats.avgConceptMinutes : 0;
 
       const findText = (key: string, fallback: string) => {
         const found = remoteContent?.find((c) => c.section === key && c.published !== false);
         return found?.value?.trim() || fallback;
       };
 
-      
-setCatalog({
-  ...base,
-  subjects: mergedSubjects,
-  searchItems: buildLiveSearchItems(mergedSubjects),
-  metrics: {
-    totalSubjects,
-    publishedSubjects,
-    totalUnits,
-    totalConcepts,
-    publishedConcepts: 0,
-    totalObjectives,
-    activeObjectivesCount: 0,
-    totalQuestions,
-    totalAssessments,
-    totalResources,
-    avgConceptMinutes,
-    completedConceptsTotal: 0,
-    assessmentsPassedTotal: 0,
-    averageScorePercent: 0,
-    streakDays: 0,
-    weeklyHoursDone: 0,
-    weeklyTargetHours: 0,
-  },
-  landingContent: {
-    heroEyebrow: findText("hero.eyebrow", `Grade 10 & 11 STEM, ${totalSubjects} Subjects`),
-    heroTitle: findText("hero.title", base.landingContent.heroTitle),
-    heroDescription: findText("hero.description", base.landingContent.heroDescription),
-    howItWorksTitle: findText("howItWorks.title", base.landingContent.howItWorksTitle),
-    howItWorksDescription: findText("howItWorks.description", base.landingContent.howItWorksDescription),
-  },
-});
-
-     
+      setCatalog({
+        ...base,
+        subjects: mergedSubjects,
+        searchItems: buildLiveSearchItems(mergedSubjects),
+        metrics: {
+          totalSubjects,
+          publishedSubjects,
+          totalUnits,
+          totalConcepts,
+          publishedConcepts: 0,
+          totalObjectives,
+          activeObjectivesCount: 0,
+          totalQuestions,
+          totalAssessments,
+          totalResources,
+          avgConceptMinutes,
+          completedConceptsTotal: 0,
+          assessmentsPassedTotal: 0,
+          averageScorePercent: 0,
+          streakDays: 0,
+          weeklyHoursDone: 0,
+          weeklyTargetHours: 0,
+        },
+        landingContent: {
+          heroEyebrow: findText("hero.eyebrow", `Grade 10 & 11 STEM, ${totalSubjects} Subjects`),
+          heroTitle: findText("hero.title", base.landingContent.heroTitle),
+          heroDescription: findText("hero.description", base.landingContent.heroDescription),
+          howItWorksTitle: findText("howItWorks.title", base.landingContent.howItWorksTitle),
+          howItWorksDescription: findText("howItWorks.description", base.landingContent.howItWorksDescription),
+        },
+      });
     } catch {
       const base = getLivePlatformCatalog();
       setCatalog({

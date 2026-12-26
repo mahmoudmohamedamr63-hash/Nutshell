@@ -113,7 +113,10 @@ export function Navbar() {
       </div>
 
       {isOpen && (
-        <div id="mobile-menu" className="border-t border-borderSubtle bg-paper/95 px-5 pb-6 pt-2 backdrop-blur-xl sm:px-8 lg:hidden">
+        <div
+          id="mobile-menu"
+          className="border-t border-borderSubtle bg-paper/95 px-5 pb-6 pt-2 backdrop-blur-xl sm:px-8 lg:hidden"
+        >
           <nav className="flex flex-col" aria-label="Mobile">
             {NAV_LINKS.map((link, i) => {
               const isActive = pathname === link.href;

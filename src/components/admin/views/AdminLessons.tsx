@@ -291,8 +291,7 @@ function LessonForm({ me, showToast, initial, onClose }: LessonFormProps) {
     setSubjectId(nextSubjectId);
     const nextLos = (liveOutcomes ?? []).filter(
       (o) =>
-        o.subjectId === nextSubjectId &&
-        new RegExp(`^\\s*lo\\s*${grade === "11" ? "2" : "1"}\\b`, "i").test(o.code)
+        o.subjectId === nextSubjectId && new RegExp(`^\\s*lo\\s*${grade === "11" ? "2" : "1"}\\b`, "i").test(o.code)
     );
     if (nextLos.length > 0) {
       setLo(nextLos[0].code);
@@ -303,8 +302,7 @@ function LessonForm({ me, showToast, initial, onClose }: LessonFormProps) {
     setGrade(nextGrade);
     const nextLos = (liveOutcomes ?? []).filter(
       (o) =>
-        o.subjectId === subjectId &&
-        new RegExp(`^\\s*lo\\s*${nextGrade === "11" ? "2" : "1"}\\b`, "i").test(o.code)
+        o.subjectId === subjectId && new RegExp(`^\\s*lo\\s*${nextGrade === "11" ? "2" : "1"}\\b`, "i").test(o.code)
     );
     if (nextLos.length > 0) {
       setLo(nextLos[0].code);
@@ -329,19 +327,19 @@ function LessonForm({ me, showToast, initial, onClose }: LessonFormProps) {
     setQuizAnswers((prev) => prev.map((answer, i) => (i === index ? value : answer)));
   }
 
-    function resetQuestionFields() {
-      setQuizQuestion("");
-      setQuizType("multiple_choice");
-      setQuizAnswers(EMPTY_ANSWERS);
-      setCorrectIndex(0);
-      setQuizCorrectAnswer("");
-      setQuizTolerance("0");
-      setQuizExplanation("");
-      setEditingId(null);
-      setQuizError(undefined);
-    }
+  function resetQuestionFields() {
+    setQuizQuestion("");
+    setQuizType("multiple_choice");
+    setQuizAnswers(EMPTY_ANSWERS);
+    setCorrectIndex(0);
+    setQuizCorrectAnswer("");
+    setQuizTolerance("0");
+    setQuizExplanation("");
+    setEditingId(null);
+    setQuizError(undefined);
+  }
 
-    function saveQuestion() {
+  function saveQuestion() {
     const prompt = quizQuestion.trim();
 
     if (!prompt) {
@@ -409,37 +407,23 @@ function LessonForm({ me, showToast, initial, onClose }: LessonFormProps) {
     };
 
     if (editingId !== null) {
-      setQuiz((prev) =>
-        prev.map((q) =>
-          q.localId === editingId ? { ...item, localId: editingId } : q
-        )
-      );
+      setQuiz((prev) => prev.map((q) => (q.localId === editingId ? { ...item, localId: editingId } : q)));
     } else {
-      setQuiz((prev) => [
-        ...prev,
-        { ...item, localId: nextLocalId.current++ },
-      ]);
+      setQuiz((prev) => [...prev, { ...item, localId: nextLocalId.current++ }]);
     }
 
     resetQuestionFields();
   }
 
-    function startEditing(question: LocalQuestion) {
+  function startEditing(question: LocalQuestion) {
     const type = question.questionType ?? "multiple_choice";
 
     setQuizQuestion(question.prompt);
     setQuizType(type);
-    setQuizAnswers(
-      OPTION_KEYS.map(
-        (key) => question.options.find((option) => option.key === key)?.label ?? ""
-      )
-    );
+    setQuizAnswers(OPTION_KEYS.map((key) => question.options.find((option) => option.key === key)?.label ?? ""));
     setCorrectIndex(Math.max(0, OPTION_KEYS.indexOf(question.correctKey)));
     setQuizCorrectAnswer(
-      question.correctAnswer ??
-        (type === "true_false"
-          ? question.correctKey === "A" ? "true" : "false"
-          : "")
+      question.correctAnswer ?? (type === "true_false" ? (question.correctKey === "A" ? "true" : "false") : "")
     );
     setQuizTolerance(String(question.numericTolerance ?? 0));
     setQuizExplanation(question.explanation ?? "");
@@ -490,13 +474,13 @@ function LessonForm({ me, showToast, initial, onClose }: LessonFormProps) {
       explanation: explanation.trim(),
       resources: selectedResources,
       quiz: quiz.map((q) => ({
-       prompt: q.prompt,
-       questionType: q.questionType ?? "multiple_choice",
-       options: q.options,
-       correctKey: q.correctKey,
-       correctAnswer: q.correctAnswer ?? "",
-       numericTolerance: q.numericTolerance ?? 0,
-       explanation: q.explanation ?? "",
+        prompt: q.prompt,
+        questionType: q.questionType ?? "multiple_choice",
+        options: q.options,
+        correctKey: q.correctKey,
+        correctAnswer: q.correctAnswer ?? "",
+        numericTolerance: q.numericTolerance ?? 0,
+        explanation: q.explanation ?? "",
       })),
     };
 
@@ -798,7 +782,7 @@ function LessonForm({ me, showToast, initial, onClose }: LessonFormProps) {
             placeholder="Write the concept reading using headings (##, ###), key ideas (> ...), equations ($$ ... $$), tables, and lists."
             value={explanation}
             onChange={(event) => setExplanation(event.target.value)}
-            className="field-input tabular-nums text-sm leading-relaxed"
+            className="field-input text-sm tabular-nums leading-relaxed"
           />
           <p className="field-hint flex justify-between gap-4">
             <span>Supports headings, lists, links, tables, images, callouts, and mathematical notation.</span>
@@ -885,7 +869,7 @@ function LessonForm({ me, showToast, initial, onClose }: LessonFormProps) {
             />
           </div>
 
-                    <div>
+          <div>
             <label htmlFor="quiz-type" className="field-label">
               Question type
             </label>
@@ -954,11 +938,7 @@ function LessonForm({ me, showToast, initial, onClose }: LessonFormProps) {
                 type="text"
                 value={quizCorrectAnswer}
                 onChange={(event) => setQuizCorrectAnswer(event.target.value)}
-                placeholder={
-                  quizType === "numeric"
-                    ? "Example: 9.81"
-                    : "Enter the expected answer"
-                }
+                placeholder={quizType === "numeric" ? "Example: 9.81" : "Enter the expected answer"}
                 className="field-input"
               />
             </div>
@@ -979,8 +959,7 @@ function LessonForm({ me, showToast, initial, onClose }: LessonFormProps) {
                 className="field-input"
               />
               <p className="mt-1 text-xs text-paperDim">
-                For example, an answer of 9.8 with a tolerance of 0.1 accepts
-                values from 9.7 to 9.9.
+                For example, an answer of 9.8 with a tolerance of 0.1 accepts values from 9.7 to 9.9.
               </p>
             </div>
           )}

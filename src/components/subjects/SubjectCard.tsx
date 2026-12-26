@@ -17,7 +17,7 @@ export function SubjectCard({ subject, index = 0 }: { subject: Subject; index?: 
     <Link
       href={subjectHref(subject.name)}
       style={{ animationDelay: `${index * 35}ms` }}
-      className="group relative flex h-full flex-col justify-between overflow-hidden rounded-2xl border border-borderSubtle bg-surface p-5 shadow-xs transition-all duration-300 ease-out hover:-translate-y-1 hover:border-brand/55 hover:shadow-card"
+      className="shadow-xs group relative flex h-full flex-col justify-between overflow-hidden rounded-2xl border border-borderSubtle bg-surface p-5 transition-all duration-300 ease-out hover:-translate-y-1 hover:border-brand/55 hover:shadow-card"
     >
       {/* Top row: LO Pill + 3 dots */}
       <div className="flex items-center justify-between gap-2">

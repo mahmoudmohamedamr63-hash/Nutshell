@@ -13,8 +13,12 @@ const PAGES = ["landing", "privacy", "terms", "help"] as const;
 
 export function AdminContent({ showToast }: AdminViewProps) {
   const [page, setPage] = useState<(typeof PAGES)[number]>("landing");
-  const { data: contentData, error: contentError, isLoading: contentLoading, reload: reloadContent } =
-    useApiData<ContentItem[]>("/admin/content");
+  const {
+    data: contentData,
+    error: contentError,
+    isLoading: contentLoading,
+    reload: reloadContent,
+  } = useApiData<ContentItem[]>("/admin/content");
   const [saving, setSaving] = useState<string>();
 
   const items = contentData?.filter((item) => item.page === page) ?? [];
@@ -132,12 +136,7 @@ function ContentEditor({
           className="field-input font-mono text-xs"
         />
       ) : (
-        <input
-          type="text"
-          value={value}
-          onChange={(e) => setValue(e.target.value)}
-          className="field-input"
-        />
+        <input type="text" value={value} onChange={(e) => setValue(e.target.value)} className="field-input" />
       )}
 
       <div className="mt-4 flex justify-end">

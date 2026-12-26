@@ -29,7 +29,9 @@ export function NotificationsMenu({ isOpen, onToggle, onClose }: NotificationsMe
   const [readIds, setReadIds] = useState<Set<string>>(new Set());
   useOutsideClick(ref, onClose, isOpen);
 
-  const serverReadIds = new Set((data ?? []).filter((notification) => notification.read).map((notification) => notification.id));
+  const serverReadIds = new Set(
+    (data ?? []).filter((notification) => notification.read).map((notification) => notification.id)
+  );
 
   const unreadCount = notifications.filter(
     (notification) => !notification.read && !readIds.has(notification.id) && !serverReadIds.has(notification.id)
@@ -80,32 +82,37 @@ export function NotificationsMenu({ isOpen, onToggle, onClose }: NotificationsMe
               <li className="px-4 py-5 text-sm text-paperDim">Loading notifications…</li>
             ) : notifications.length === 0 ? (
               <li className="px-4 py-5 text-sm text-paperDim">You’re all caught up.</li>
-            ) : notifications.map((n) => {
-              const isRead = n.read || readIds.has(n.id) || serverReadIds.has(n.id);
-              return (
-                <li key={n.id}>
-                  <Link
-                    href={n.href}
-                    onClick={() => {
-                      markRead(n.id);
-                      onClose();
-                    }}
-                    className="flex gap-3 px-4 py-3 transition-colors hover:bg-inkRaised"
-                  >
-                    <span
-                      className={cn("mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full", isRead ? "bg-transparent" : "bg-brand")}
-                      aria-hidden="true"
-                    />
-                    <span className="min-w-0">
-                      <span className={cn("block text-sm", isRead ? "text-inkMuted" : "font-medium text-ink")}>
-                        {n.title}
+            ) : (
+              notifications.map((n) => {
+                const isRead = n.read || readIds.has(n.id) || serverReadIds.has(n.id);
+                return (
+                  <li key={n.id}>
+                    <Link
+                      href={n.href}
+                      onClick={() => {
+                        markRead(n.id);
+                        onClose();
+                      }}
+                      className="flex gap-3 px-4 py-3 transition-colors hover:bg-inkRaised"
+                    >
+                      <span
+                        className={cn(
+                          "mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full",
+                          isRead ? "bg-transparent" : "bg-brand"
+                        )}
+                        aria-hidden="true"
+                      />
+                      <span className="min-w-0">
+                        <span className={cn("block text-sm", isRead ? "text-inkMuted" : "font-medium text-ink")}>
+                          {n.title}
+                        </span>
+                        <span className="mt-0.5 block text-xs text-paperDim">{n.detail}</span>
                       </span>
-                      <span className="mt-0.5 block text-xs text-paperDim">{n.detail}</span>
-                    </span>
-                  </Link>
-                </li>
-              );
-            })}
+                    </Link>
+                  </li>
+                );
+              })
+            )}
           </ul>
         </div>
       )}

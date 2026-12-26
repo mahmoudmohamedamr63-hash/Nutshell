@@ -35,7 +35,9 @@ export function ErrorState({ error, reset }: ErrorBoundaryProps) {
 
       <main id="main-content" className="flex flex-1 items-center justify-center p-6">
         <div role="alert" className="w-full max-w-lg text-center">
-          <h1 className="font-serif mb-4 text-5xl font-medium leading-tight tracking-tight sm:text-6xl">Something went wrong.</h1>
+          <h1 className="mb-4 font-serif text-5xl font-medium leading-tight tracking-tight sm:text-6xl">
+            Something went wrong.
+          </h1>
 
           <p className="mx-auto mb-10 max-w-sm text-sm leading-relaxed text-inkMuted">
             An unexpected error stopped this page from loading. Try again, and if it keeps happening go back to the home

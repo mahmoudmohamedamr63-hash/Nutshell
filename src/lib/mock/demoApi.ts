@@ -26,12 +26,7 @@ import type {
 } from "@/lib/admin";
 import { SUBJECTS } from "@/lib/mock/subjects";
 import { COURSES, INITIAL_RESOURCES, type Course } from "@/lib/mock/courses";
-import {
-  COMPREHENSIVE_EXAMS,
-  LO_EXAMS,
-  QUESTION_SETS,
-  type ExamQuestion,
-} from "@/lib/mock/assessments";
+import { COMPREHENSIVE_EXAMS, LO_EXAMS, QUESTION_SETS, type ExamQuestion } from "@/lib/mock/assessments";
 import { CURRENT_USER } from "@/lib/mock/user";
 import { USER_STATS, WEEKLY_STUDY } from "@/lib/mock/progress";
 import { EMPTY_DASHBOARD, type DashboardResponse } from "@/lib/dashboard";
@@ -108,7 +103,8 @@ const learningOutcomes: LearningOutcomeRecord[] = [
     subject: "Physics",
     code: "LO 2.1",
     title: "Gravitational Fields and Orbits",
-    description: "Apply Newton's law of universal gravitation to planetary orbits, field strength, and satellite motion.",
+    description:
+      "Apply Newton's law of universal gravitation to planetary orbits, field strength, and satellite motion.",
     order: 2,
     published: true,
     conceptIds: [],
@@ -185,7 +181,8 @@ const learningOutcomes: LearningOutcomeRecord[] = [
     subject: "Mechanics",
     code: "LO 2.1",
     title: "Work and Energy",
-    description: "Calculate work done by constant forces, apply the work-energy theorem, and conserve mechanical energy.",
+    description:
+      "Calculate work done by constant forces, apply the work-energy theorem, and conserve mechanical energy.",
     order: 1,
     published: true,
     conceptIds: ["work", "kinetic-energy", "energy-conservation"],
@@ -322,7 +319,8 @@ const bank: BankQuestion[] = [
         correctKey: "A",
         questionType: "short_text",
         correctAnswer: "-OH",
-        explanation: "Alcohols are characterized by a hydroxyl (-OH) functional group bonded to a saturated carbon atom.",
+        explanation:
+          "Alcohols are characterized by a hydroxyl (-OH) functional group bonded to a saturated carbon atom.",
       },
       null
     ),
@@ -597,8 +595,20 @@ const students: StudentRow[] = [
       { subjectId: 3, subject: "Chemistry", loCode: "LO 2.1", completedConcepts: 2, totalConcepts: 3, progress: 67 },
     ],
     recentAssessments: [
-      { examId: "physics-newton", title: "Newton's Laws of Motion", subject: "Physics", scorePercent: 100, completedAt: ago(60 * 18) },
-      { examId: "math-integration", title: "Integration Techniques", subject: "Mathematics", scorePercent: 92, completedAt: ago(60 * 48) },
+      {
+        examId: "physics-newton",
+        title: "Newton's Laws of Motion",
+        subject: "Physics",
+        scorePercent: 100,
+        completedAt: ago(60 * 18),
+      },
+      {
+        examId: "math-integration",
+        title: "Integration Techniques",
+        subject: "Mathematics",
+        scorePercent: 92,
+        completedAt: ago(60 * 48),
+      },
     ],
     recentActivity: [
       { text: 'Completed "Action and reaction" in Physics (LO 1.2)', occurredAt: ago(120) },
@@ -620,7 +630,13 @@ const students: StudentRow[] = [
       { subjectId: 11, subject: "Mechanics", loCode: "LO 2.1", completedConcepts: 3, totalConcepts: 3, progress: 100 },
     ],
     recentAssessments: [
-      { examId: "midterm-mechanics", title: "Mechanics Midterm", subject: "Mechanics", scorePercent: 88, completedAt: ago(60 * 24 * 2) },
+      {
+        examId: "midterm-mechanics",
+        title: "Mechanics Midterm",
+        subject: "Mechanics",
+        scorePercent: 88,
+        completedAt: ago(60 * 24 * 2),
+      },
     ],
     recentActivity: [
       { text: 'Submitted "Mechanics Midterm" (88%)', occurredAt: ago(60 * 24 * 2) },
@@ -642,11 +658,15 @@ const students: StudentRow[] = [
       { subjectId: 3, subject: "Chemistry", loCode: "LO 2.1", completedConcepts: 1, totalConcepts: 3, progress: 33 },
     ],
     recentAssessments: [
-      { examId: "chemistry-kinetics", title: "Chemical Kinetics and Rates", subject: "Chemistry", scorePercent: 85, completedAt: ago(60 * 36) },
+      {
+        examId: "chemistry-kinetics",
+        title: "Chemical Kinetics and Rates",
+        subject: "Chemistry",
+        scorePercent: 85,
+        completedAt: ago(60 * 36),
+      },
     ],
-    recentActivity: [
-      { text: 'Completed "Passive transport" in Biology (LO 1.1)', occurredAt: ago(300) },
-    ],
+    recentActivity: [{ text: 'Completed "Passive transport" in Biology (LO 1.1)', occurredAt: ago(300) }],
   },
   {
     id: 4,
@@ -662,9 +682,7 @@ const students: StudentRow[] = [
       { subjectId: 2, subject: "Physics", loCode: "LO 1.2", completedConcepts: 1, totalConcepts: 3, progress: 33 },
     ],
     recentAssessments: [],
-    recentActivity: [
-      { text: 'Started "Newton\'s first law" in Physics (LO 1.2)', occurredAt: ago(540) },
-    ],
+    recentActivity: [{ text: 'Started "Newton\'s first law" in Physics (LO 1.2)', occurredAt: ago(540) }],
   },
 ];
 
@@ -681,7 +699,8 @@ const siteContent: ContentItem[] = [
     page: "landing",
     section: "hero.description",
     type: "text",
-    value: "Nutshell breaks each subject into learning objectives and short concepts, with practice and an assessment for each.",
+    value:
+      "Nutshell breaks each subject into learning objectives and short concepts, with practice and an assessment for each.",
     published: true,
     updatedAt: ago(300),
   },
@@ -807,7 +826,10 @@ function remove<T extends { id: number }>(list: T[], id: number) {
  * Builds a live Course object for a subject slug by combining the canonical LOs and in-memory concepts,
  * so any concept created or edited in AdminLessons immediately reflects in the student CourseViewer!
  */
-export function getUnifiedDemoCourse(subjectSlugParam: string, requestedLoCode?: string): (Course & { allObjectives?: LearningOutcomeRecord[] }) | undefined {
+export function getUnifiedDemoCourse(
+  subjectSlugParam: string,
+  requestedLoCode?: string
+): (Course & { allObjectives?: LearningOutcomeRecord[] }) | undefined {
   const sid = subjectIdBySlug(subjectSlugParam);
   if (!sid) return undefined;
 
@@ -898,7 +920,9 @@ export function getAllAvailableExams() {
   };
 }
 
-export function findUnifiedExam(examId: string): { id: string; title: string; minutes: number; questions: ExamQuestion[] } | undefined {
+export function findUnifiedExam(
+  examId: string
+): { id: string; title: string; minutes: number; questions: ExamQuestion[] } | undefined {
   if (examId.startsWith("admin-exam-")) {
     const numId = Number(examId.replace("admin-exam-", ""));
     const found = exams.find((e) => e.id === numId);
@@ -956,9 +980,7 @@ export function getLivePlatformCatalog(): PlatformCatalog {
   const publishedLosList = learningOutcomes.filter((lo) => lo.published !== false);
 
   const liveSubjects: LiveSubject[] = SUBJECTS.map((s) => {
-    const subjectLos = publishedLosList
-      .filter((lo) => lo.subjectId === s.id)
-      .sort((a, b) => a.order - b.order);
+    const subjectLos = publishedLosList.filter((lo) => lo.subjectId === s.id).sort((a, b) => a.order - b.order);
     const subjectConcepts = publishedConceptsList
       .filter((c) => c.subjectId === s.id)
       .sort((a, b) => a.order - b.order || a.id - b.id);
@@ -993,10 +1015,7 @@ export function getLivePlatformCatalog(): PlatformCatalog {
       hasPublishedLessons,
       featuredLoCode: primaryLo?.code ?? (hasPublishedLessons ? "LO 1.1" : "Curriculum"),
       featuredLoTitle: primaryLo?.title ?? `${s.name} Foundations`,
-      featuredSummary:
-        primaryLo?.description ??
-        subjectConcepts[0]?.summary ??
-        asset.motif,
+      featuredSummary: primaryLo?.description ?? subjectConcepts[0]?.summary ?? asset.motif,
     };
   });
 
@@ -1013,10 +1032,7 @@ export function getLivePlatformCatalog(): PlatformCatalog {
 
   const avgConceptMinutes =
     publishedConceptsList.length > 0
-      ? Math.round(
-          publishedConceptsList.reduce((sum, c) => sum + (c.minutes || 10), 0) /
-            publishedConceptsList.length
-        )
+      ? Math.round(publishedConceptsList.reduce((sum, c) => sum + (c.minutes || 10), 0) / publishedConceptsList.length)
       : 12;
 
   const allExams = getAllAvailableExams();
@@ -1030,9 +1046,7 @@ export function getLivePlatformCatalog(): PlatformCatalog {
   const completedConceptsTotal = completedConceptSlugs.size;
 
   const findLandingText = (sectionKey: string, fallback: string) => {
-    const item = siteContent.find(
-      (c) => c.page === "landing" && c.section === sectionKey && c.published !== false
-    );
+    const item = siteContent.find((c) => c.page === "landing" && c.section === sectionKey && c.published !== false);
     return item?.value?.trim() || fallback;
   };
 
@@ -1089,8 +1103,7 @@ export function getLivePlatformCatalog(): PlatformCatalog {
   };
 
   const bankPhysicsQ = bank.find((q) => q.subjectId === 2 && q.options.length >= 3);
-  const previewQuestion: ExamQuestion =
-    previewQuestions.find((q) => q.id === "phys-4") ??
+  const previewQuestion: ExamQuestion = previewQuestions.find((q) => q.id === "phys-4") ??
     previewQuestions[0] ?? {
       id: String(bankPhysicsQ?.id ?? "phys-1"),
       lo: bankPhysicsQ?.lo ?? "LO 1.2",
@@ -1153,7 +1166,6 @@ export function getLivePlatformCatalog(): PlatformCatalog {
       badge: "Workspace",
       href: ROUTES.dashboard,
     },
-
   ];
 
   return {
@@ -1271,10 +1283,10 @@ function route(path: string, method: string, body: unknown): unknown {
     const pageKey = url.searchParams.get("page");
     return siteContent.filter((c) => c.published !== false && (!pageKey || c.page === pageKey));
   }
-   if (method === "GET" && p === "/dashboard") {
+  if (method === "GET" && p === "/dashboard") {
     return EMPTY_DASHBOARD satisfies DashboardResponse;
-  };
-    
+  }
+
   if (method === "GET" && p === "/events") {
     return getDemoEvents();
   }
@@ -1319,16 +1331,12 @@ function route(path: string, method: string, body: unknown): unknown {
     }
     const course = getUnifiedDemoCourse(slug, loParam);
     if (!course) fail("Lessons for this subject are not open yet.", 404);
-    const filteredObjectives = (course.allObjectives ?? []).filter((o) =>
-      matchesLoPrefix(o.code, prefix)
-    );
+    const filteredObjectives = (course.allObjectives ?? []).filter((o) => matchesLoPrefix(o.code, prefix));
     const activeCode = matchesLoPrefix(course.objectiveCode, prefix)
       ? course.objectiveCode
       : (filteredObjectives[0]?.code ?? "");
     const activeCourse =
-      activeCode && activeCode !== course.objectiveCode
-        ? getUnifiedDemoCourse(slug, activeCode)
-        : course;
+      activeCode && activeCode !== course.objectiveCode ? getUnifiedDemoCourse(slug, activeCode) : course;
     if (!activeCode || !activeCourse) {
       return {
         objectiveCode: "",
@@ -1386,7 +1394,7 @@ function route(path: string, method: string, body: unknown): unknown {
   if (method === "POST" && examAttemptMatch) {
     const found = findUnifiedExam(examAttemptMatch[1]);
     if (!found) fail("Assessment not found.", 404);
-    const submitted = ((body as { answers?: Record<string, string> } | undefined)?.answers) ?? {};
+    const submitted = (body as { answers?: Record<string, string> } | undefined)?.answers ?? {};
     const total = found.questions.length;
     const score = found.questions.filter((q) =>
       isQuestionAnswerCorrect(
@@ -1497,7 +1505,9 @@ function route(path: string, method: string, body: unknown): unknown {
 
   if (p.startsWith("/admin/events")) {
     if (method === "GET" && !id) {
-      return events.slice().sort((a, b) => (b.startsAt || b.occurredAt || "").localeCompare(a.startsAt || a.occurredAt || ""));
+      return events
+        .slice()
+        .sort((a, b) => (b.startsAt || b.occurredAt || "").localeCompare(a.startsAt || a.occurredAt || ""));
     }
     const current = events.find((event) => event.id === id);
     if (method === "GET") {
@@ -1587,7 +1597,10 @@ function route(path: string, method: string, body: unknown): unknown {
       subjectId: input.subjectId,
       lo: input.lo,
       title: input.title,
-      summary: input.summary?.trim() || input.explanation.split("\n").find((l) => l.trim() && !l.startsWith("#")) || input.title,
+      summary:
+        input.summary?.trim() ||
+        input.explanation.split("\n").find((l) => l.trim() && !l.startsWith("#")) ||
+        input.title,
       minutes: input.minutes ?? existing?.minutes ?? 10,
       order: input.order ?? existing?.order ?? concepts.filter((c) => c.subjectId === input.subjectId).length + 1,
       published: input.published ?? true,

@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useEffect, useState, type ReactNode } from "react";
@@ -18,11 +17,7 @@ type LoadedCourse = Course & {
   allObjectives?: LearningOutcomeRecord[];
 };
 
-export function SubjectCourseLoader({
-  subjectName,
-  subjectSlug,
-  unavailableContent,
-}: SubjectCourseLoaderProps) {
+export function SubjectCourseLoader({ subjectName, subjectSlug, unavailableContent }: SubjectCourseLoaderProps) {
   const [selectedLo, setSelectedLo] = useState<string | undefined>(() => {
     if (typeof window === "undefined") return undefined;
 
@@ -40,14 +35,12 @@ export function SubjectCourseLoader({
       setLoading(true);
       setUnavailable(false);
 
-      const query = selectedLo
-        ? `?lo=${encodeURIComponent(selectedLo)}`
-        : "";
+      const query = selectedLo ? `?lo=${encodeURIComponent(selectedLo)}` : "";
 
       try {
-        const data = await apiRequest<
-          LearnerCourse & { allObjectives?: LearningOutcomeRecord[] }
-        >(`/subjects/${subjectSlug}/course${query}`);
+        const data = await apiRequest<LearnerCourse & { allObjectives?: LearningOutcomeRecord[] }>(
+          `/subjects/${subjectSlug}/course${query}`
+        );
 
         if (cancelled) return;
 

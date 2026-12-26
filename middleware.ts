@@ -33,7 +33,12 @@ export function middleware(request: NextRequest) {
   }
 
   // In demo mode, keep students out of /admin unless they signed in with an admin demo session.
-  if (IS_DEMO && !hasBackendCookie && demoRole === "student" && (pathname === "/admin" || pathname.startsWith("/admin/"))) {
+  if (
+    IS_DEMO &&
+    !hasBackendCookie &&
+    demoRole === "student" &&
+    (pathname === "/admin" || pathname.startsWith("/admin/"))
+  ) {
     const dashboard = request.nextUrl.clone();
     dashboard.pathname = "/dashboard";
     return NextResponse.redirect(dashboard);

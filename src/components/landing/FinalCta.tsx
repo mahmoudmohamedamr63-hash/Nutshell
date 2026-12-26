@@ -212,7 +212,7 @@ export function FinalCta() {
       {/* Ambient studio radial glow */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -bottom-[50vw] left-1/2 h-[75vw] w-[75vw] -translate-x-1/2 rounded-full bg-[radial-gradient(circle_at_50%_30%,rgba(217,142,95,0.2),rgba(138, 31, 24,0.05)_55%,transparent_70%)]"
+        className="bg-[radial-gradient(circle_at_50%_30%,rgba(217,142,95,0.2),rgba(138, 31, 24,0.05)_55%,transparent_70%)] pointer-events-none absolute -bottom-[50vw] left-1/2 h-[75vw] w-[75vw] -translate-x-1/2 rounded-full"
       />
 
       <div className="relative mx-auto max-w-page space-y-16">
@@ -298,7 +298,10 @@ export function FinalCta() {
                       <div className="mt-3 border-t border-borderSubtle pt-2.5">
                         <p className="text-xs leading-relaxed text-inkMuted">{sim.summary}</p>
                         {!reducedMotion && isAutoPlaying && (
-                          <div className="mt-3 h-0.5 w-full overflow-hidden rounded-full bg-panelSoft" aria-hidden="true">
+                          <div
+                            className="mt-3 h-0.5 w-full overflow-hidden rounded-full bg-panelSoft"
+                            aria-hidden="true"
+                          >
                             <div
                               className="h-full bg-brandSoft transition-[width] duration-75 ease-linear"
                               style={{ width: `${cycleProgress}%` }}
@@ -365,15 +368,9 @@ export function FinalCta() {
           </div>
 
           {/* Scroll-triggered animated curriculum counter strip */}
-          <dl
-            ref={statsRef}
-            className="mt-8 grid grid-cols-2 gap-4 border-t border-borderSubtle pt-8 sm:grid-cols-4"
-          >
+          <dl ref={statsRef} className="mt-8 grid grid-cols-2 gap-4 border-t border-borderSubtle pt-8 sm:grid-cols-4">
             {animatedCounters.map((item, idx) => (
-              <div
-                key={item.label}
-                className="rounded-xl border border-borderSubtle bg-inkDark/80 px-4 py-3.5"
-              >
+              <div key={item.label} className="rounded-xl border border-borderSubtle bg-inkDark/80 px-4 py-3.5">
                 <dt className="text-2xs tracking-normal text-paperDim">{item.label}</dt>
                 <dd className="mt-1 flex items-baseline gap-1.5 tabular-nums">
                   <AnimatedNumber
@@ -394,14 +391,16 @@ export function FinalCta() {
           ref={cardRef}
           data-reveal
           onPointerMove={handleCardPointerMove}
-          style={{
-            "--spot-x": "50%",
-            "--spot-y": "50%",
-            backgroundColor: "#1A110E",
-            backgroundImage:
-              "linear-gradient(to right, rgba(251, 246, 238, 0.045) 1px, transparent 1px), linear-gradient(to bottom, rgba(251, 246, 238, 0.045) 1px, transparent 1px)",
-            backgroundSize: "36px 36px",
-          } as React.CSSProperties}
+          style={
+            {
+              "--spot-x": "50%",
+              "--spot-y": "50%",
+              backgroundColor: "#1A110E",
+              backgroundImage:
+                "linear-gradient(to right, rgba(251, 246, 238, 0.045) 1px, transparent 1px), linear-gradient(to bottom, rgba(251, 246, 238, 0.045) 1px, transparent 1px)",
+              backgroundSize: "36px 36px",
+            } as React.CSSProperties
+          }
           className="group relative overflow-hidden rounded-2xl border border-[#382721] px-7 py-12 text-[#FBF6EE] shadow-pop sm:px-12 sm:py-16"
         >
           {/* Pointer-following warm amber/oxblood spotlight */}
@@ -426,7 +425,7 @@ export function FinalCta() {
 
           <div className="relative z-10 grid items-center gap-10 lg:grid-cols-12">
             <div className="lg:col-span-7">
-              <div className="inline-flex items-center gap-2 rounded-full border border-[#FBF6EE]/15 bg-[#FBF6EE]/5 px-3.5 py-1 text-2xs font-semibold uppercase tracking-[0.18em] text-[#E0A364] tabular-nums">
+              <div className="inline-flex items-center gap-2 rounded-full border border-[#FBF6EE]/15 bg-[#FBF6EE]/5 px-3.5 py-1 text-2xs font-semibold uppercase tabular-nums tracking-[0.18em] text-[#E0A364]">
                 <span className="h-1.5 w-1.5 rounded-full bg-[#E0A364]" />
                 {metrics.totalSubjects} Subjects · {metrics.totalConcepts.toLocaleString("en-US")} Concepts ·{" "}
                 {metrics.totalAssessments} Assessments
@@ -436,14 +435,12 @@ export function FinalCta() {
                 id="final-cta-title"
                 className="mt-5 font-serif text-3xl font-semibold leading-[1.08] tracking-tight text-[#FBF6EE] sm:text-5xl"
               >
-                Ready to{" "}
-                <span className="italic font-normal text-[#E0A364]">crack open</span> your
-                next exam?
+                Ready to <span className="font-normal italic text-[#E0A364]">crack open</span> your next exam?
               </h3>
 
               <p className="mt-4 max-w-lg text-body leading-relaxed text-[#D8CBC0]">
-                Create your free student account to save progress across every Grade 10 and 11
-                Learning Objective, download reference sheets, and take timed assessments.
+                Create your free student account to save progress across every Grade 10 and 11 Learning Objective,
+                download reference sheets, and take timed assessments.
               </p>
 
               <div className="mt-8 flex flex-wrap items-center gap-3.5">
@@ -462,7 +459,7 @@ export function FinalCta() {
                 </Link>
               </div>
 
-              <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-2 border-t border-[#FBF6EE]/12 pt-5 text-xs text-[#B5A598]">
+              <div className="border-[#FBF6EE]/12 mt-8 flex flex-wrap items-center gap-x-6 gap-y-2 border-t pt-5 text-xs text-[#B5A598]">
                 <span>Free for STEM students</span>
                 <span>Canonical G10 &amp; G11 LOs</span>
                 <span>Instant worked solutions</span>
@@ -478,7 +475,15 @@ export function FinalCta() {
                   className="pointer-events-none absolute inset-0 h-full w-full text-[#E0A364]/25"
                 >
                   <g ref={orbitRef} className="origin-center transition-transform duration-300 ease-out">
-                    <circle cx="130" cy="130" r="118" fill="none" stroke="currentColor" strokeWidth="1" strokeDasharray="4 6" />
+                    <circle
+                      cx="130"
+                      cy="130"
+                      r="118"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="1"
+                      strokeDasharray="4 6"
+                    />
                     <circle cx="130" cy="130" r="92" fill="none" stroke="currentColor" strokeWidth="0.8" />
                   </g>
                 </svg>

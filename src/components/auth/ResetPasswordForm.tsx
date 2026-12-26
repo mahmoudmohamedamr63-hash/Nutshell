@@ -44,10 +44,7 @@ export function ResetPasswordForm({ token }: { token: string }) {
   if (isDone) {
     return (
       <div className="space-y-6">
-        <div
-          className="rounded-lg border border-sage/30 bg-sageBg px-4 py-3 text-sm text-ink"
-          role="status"
-        >
+        <div className="rounded-lg border border-sage/30 bg-sageBg px-4 py-3 text-sm text-ink" role="status">
           <div className="flex gap-3">
             <Icon name="checkCircle" size={5} className="mt-0.5 text-sage" />
             <div>

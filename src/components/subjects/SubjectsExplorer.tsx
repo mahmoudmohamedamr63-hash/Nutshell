@@ -33,8 +33,7 @@ export function SubjectsExplorer() {
       (filter === "Open" && subject.hasPublishedLessons) ||
       (filter === "Science" && subject.category.includes("Science")) ||
       (filter === "Languages" && subject.category === "Languages") ||
-      (filter === "Humanities" &&
-        (subject.category === "Religious Studies" || subject.category === "Humanities"));
+      (filter === "Humanities" && (subject.category === "Religious Studies" || subject.category === "Humanities"));
     return matchesSearch && matchesFilter;
   });
 

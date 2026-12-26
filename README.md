@@ -52,17 +52,20 @@ npm run dev
 ## 6. Verification, Route Inventory & Backend Handoff
 
 ### Available Scripts (`frontend/package.json`)
+
 - `npm run typecheck` — Runs `tsc --noEmit` across all Next.js App Router pages, hooks, and domain models.
 - `npm run lint` — Runs `next lint` (`eslint-config-next/core-web-vitals`).
 - `npm run build` — Compiles the production Next.js bundle and verifies static/dynamic route types.
 - `npm run format:check` — Checks code formatting via Prettier and `prettier-plugin-tailwindcss`.
 
 ### Demo Authentication Entry Points & Limitations
+
 - When `NEXT_PUBLIC_API_URL` is unset (`IS_DEMO === true`), `/signin` authenticates against the local in-memory store (`mahmoud@nutshell.edu` for students, or `admin@nutshell.edu` / `admin@nutshell.edu.eg` for administrators).
 - Demo mode writes a non-HttpOnly `nutshell_demo_session` cookie (`student` or `admin`) so `frontend/middleware.ts` enforces protected route redirects and student-vs-admin role separation on refresh.
 - **Limitation**: `nutshell_demo_session` is strictly a local/demo convenience when `NEXT_PUBLIC_API_URL` is unset. In production, authentication relies on the backend-issued `HttpOnly` `nutshell_session` cookie.
 
 ### Complete Application Route Inventory
+
 - **Public Marketing & Legal**: `/`, `/about`, `/privacy`, `/terms`
 - **Authentication**: `/signin`, `/signup`, `/forgot-password`, `/reset-password`
 - **Student Workspace (Protected)**: `/dashboard`, `/subjects`, `/subjects/[subject]`, `/assessments`, `/assessments/[examId]`, `/events`, `/resources`, `/profile`, `/settings`, `/help`

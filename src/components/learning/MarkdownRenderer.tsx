@@ -79,8 +79,7 @@ function isSafeUrl(url: string): boolean {
 
 export function renderInlineMarkdown(text: string, keyPrefix = "inl"): ReactNode[] {
   const nodes: ReactNode[] = [];
-  const tokenRegex =
-    /(\$\$[^$]+\$\$|\$[^$\n]+\$|\*\*[^*]+\*\*|\*[^*\n]+\*|`[^`\n]+`|\[([^\]]+)\]\(([^)]+)\))/g;
+  const tokenRegex = /(\$\$[^$]+\$\$|\$[^$\n]+\$|\*\*[^*]+\*\*|\*[^*\n]+\*|`[^`\n]+`|\[([^\]]+)\]\(([^)]+)\))/g;
 
   let lastIndex = 0;
   let match: RegExpExecArray | null;
@@ -238,7 +237,10 @@ export function MarkdownRenderer({ content, className }: MarkdownRendererProps) 
     // 3. Headings
     if (line.startsWith("## ")) {
       blocks.push(
-        <h2 key={`h2-${i}`} className="mb-4 mt-8 text-2xl font-semibold tracking-tight text-paperInk first:mt-0 sm:text-3xl">
+        <h2
+          key={`h2-${i}`}
+          className="mb-4 mt-8 text-2xl font-semibold tracking-tight text-paperInk first:mt-0 sm:text-3xl"
+        >
           {renderInlineMarkdown(line.slice(3), `h2-${i}`)}
         </h2>
       );

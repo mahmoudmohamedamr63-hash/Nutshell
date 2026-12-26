@@ -17,7 +17,7 @@ import { SegmentedControl } from "@/components/ui/SegmentedControl";
 import { useApiData } from "@/hooks/useApiData";
 import { apiRequest, ApiError } from "@/lib/api";
 import { plural, type BankQuestion, type BankQuestionInput } from "@/lib/admin";
-const OPTION_KEYS = ["A", "B", "C", "D"] as const; 
+const OPTION_KEYS = ["A", "B", "C", "D"] as const;
 import type { QuestionFigureKey, QuestionType } from "@/lib/models";
 import { cn } from "@/lib/utils";
 
@@ -179,7 +179,9 @@ function QuestionList({ me, showToast, onCreate, onEdit }: QuestionListProps) {
                     <Badge tone="brand">{q.lo}</Badge>
                     <span className="text-xs text-paperDim">{q.subject}</span>
                     {q.questionType && (
-                      <Badge>{QUESTION_TYPE_OPTIONS.find((t) => t.id === q.questionType)?.label ?? q.questionType}</Badge>
+                      <Badge>
+                        {QUESTION_TYPE_OPTIONS.find((t) => t.id === q.questionType)?.label ?? q.questionType}
+                      </Badge>
                     )}
                     {q.figure && <Badge tone="brand">Diagram</Badge>}
                   </div>
@@ -405,27 +407,27 @@ function QuestionForm({ me, showToast, question, onClose }: QuestionFormProps) {
               </select>
             </div>
 
-<div>
-  <label htmlFor="bank-lo" className="field-label">
-    Learning objective
-  </label>
+            <div>
+              <label htmlFor="bank-lo" className="field-label">
+                Learning objective
+              </label>
 
-  <input
-    id="bank-lo"
-    type="text"
-    placeholder="e.g. LO 1.2 or LO 2.3"
-    value={lo}
-    onChange={(event) => setLo(event.target.value)}
-    aria-invalid={invalid.has("lo") || undefined}
-    aria-describedby={invalid.has("lo") ? "bank-lo-error" : undefined}
-    className={cn("field-input", invalid.has("lo") && "invalid")}
-  />
+              <input
+                id="bank-lo"
+                type="text"
+                placeholder="e.g. LO 1.2 or LO 2.3"
+                value={lo}
+                onChange={(event) => setLo(event.target.value)}
+                aria-invalid={invalid.has("lo") || undefined}
+                aria-describedby={invalid.has("lo") ? "bank-lo-error" : undefined}
+                className={cn("field-input", invalid.has("lo") && "invalid")}
+              />
 
-  <p id="bank-lo-error" className="field-hint">
-    Enter LO 1.x for Grade 10 or LO 2.x for Grade 11.
-  </p>
-</div>
-         </div>
+              <p id="bank-lo-error" className="field-hint">
+                Enter LO 1.x for Grade 10 or LO 2.x for Grade 11.
+              </p>
+            </div>
+          </div>
           <div>
             <span className="field-label">Question type</span>
             <SegmentedControl
@@ -454,7 +456,7 @@ function QuestionForm({ me, showToast, question, onClose }: QuestionFormProps) {
               Write the question.
             </p>
           </div>
-<main></main>
+          <main></main>
           {/* Conditional fields based on Question Type */}
           {questionType === "true_false" && (
             <fieldset className="space-y-2">
@@ -465,7 +467,9 @@ function QuestionForm({ me, showToast, question, onClose }: QuestionFormProps) {
                     key={label}
                     className={cn(
                       "flex cursor-pointer items-center gap-2.5 rounded-lg border px-4 py-2.5 text-sm",
-                      correctIndex === idx ? "border-brand bg-brand/10 text-white" : "border-borderSubtle bg-inkDark text-inkMuted"
+                      correctIndex === idx
+                        ? "border-brand bg-brand/10 text-white"
+                        : "border-borderSubtle bg-inkDark text-inkMuted"
                     )}
                   >
                     <input

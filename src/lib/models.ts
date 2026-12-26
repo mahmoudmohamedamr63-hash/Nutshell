@@ -18,12 +18,7 @@ export type OptionKey = (typeof OPTION_KEYS)[number];
 export type QuestionType = "multiple_choice" | "true_false" | "numeric" | "short_text";
 
 export type QuestionFigureKey =
-  | "force-angle"
-  | "inclined-plane"
-  | "reaction-energy"
-  | "membrane-transport"
-  | "riemann-integral"
-  | "projectile-arc";
+  "force-angle" | "inclined-plane" | "reaction-energy" | "membrane-transport" | "riemann-integral" | "projectile-arc";
 
 export interface QuestionOption {
   key: OptionKey;

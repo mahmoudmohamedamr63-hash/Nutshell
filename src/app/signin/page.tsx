@@ -42,9 +42,7 @@ export default function SignInPage() {
         setDemoSession(session.role, email, remember);
       }
       const target =
-        fromPath && (session.role === "admin" || !fromPath.startsWith("/admin"))
-          ? fromPath
-          : homeRoute(session.role);
+        fromPath && (session.role === "admin" || !fromPath.startsWith("/admin")) ? fromPath : homeRoute(session.role);
       router.push(target);
       router.refresh();
     } catch (err) {
@@ -62,23 +60,17 @@ export default function SignInPage() {
   return (
     <AuthShell visual={<AuthPreview />}>
       <div className="mb-8">
-        <h1 className="font-serif mb-2 text-3xl font-semibold tracking-tight text-ink">Sign in</h1>
+        <h1 className="mb-2 font-serif text-3xl font-semibold tracking-tight text-ink">Sign in</h1>
         <p className="text-sm text-inkMuted">Use the email and password you registered with.</p>
       </div>
 
       {registered === "ready" && (
-        <p
-          role="status"
-          className="mb-6 rounded-lg border border-sage/30 bg-sageBg px-4 py-3 text-sm text-ink"
-        >
+        <p role="status" className="mb-6 rounded-lg border border-sage/30 bg-sageBg px-4 py-3 text-sm text-ink">
           Your account is ready. Sign in to continue.
         </p>
       )}
       {registered === "pending" && (
-        <p
-          role="status"
-          className="mb-6 rounded-lg border border-ochre/30 bg-ochreBg px-4 py-3 text-sm text-ink"
-        >
+        <p role="status" className="mb-6 rounded-lg border border-ochre/30 bg-ochreBg px-4 py-3 text-sm text-ink">
           Your administrator request was sent to the site owner. You will get an email when it is approved, and then you
           can sign in here.
         </p>

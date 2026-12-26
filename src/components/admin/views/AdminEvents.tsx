@@ -103,9 +103,7 @@ function EventList({
                     </Badge>
                   </div>
                   <p className="text-sm font-medium text-ink">{displayTitle}</p>
-                  {item.description && (
-                    <p className="mt-1 line-clamp-2 text-xs text-paperDim">{item.description}</p>
-                  )}
+                  {item.description && <p className="mt-1 line-clamp-2 text-xs text-paperDim">{item.description}</p>}
                   <p className="mt-1.5 text-2xs text-paperDim">
                     {startIso ? formatDateTime(startIso) : "Date TBD"}
                     {item.endsAt ? ` – ${formatDate(item.endsAt)}` : ""}

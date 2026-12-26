@@ -119,30 +119,16 @@ export function HowItWorks() {
   };
 
   return (
-    <section
-      id="how-it-works"
-      aria-labelledby="how-title"
-      className="border-t border-borderSubtle bg-paper text-ink"
-    >
+    <section id="how-it-works" aria-labelledby="how-title" className="border-t border-borderSubtle bg-paper text-ink">
       {/* Desktop pinned scroll runway; mobile naturally stacks */}
-      <div
-        ref={rootRef}
-        className="relative lg:h-[220svh]"
-        style={{ ["--section-vh" as string]: `${SECTION_VH}svh` }}
-      >
-        <div className="mx-auto max-w-page px-5 py-20 sm:px-8 lg:sticky lg:top-0 lg:flex lg:h-screen-s lg:flex-col lg:justify-center lg:py-12">
+      <div ref={rootRef} className="relative lg:h-[220svh]" style={{ ["--section-vh" as string]: `${SECTION_VH}svh` }}>
+        <div className="lg:h-screen-s mx-auto max-w-page px-5 py-20 sm:px-8 lg:sticky lg:top-0 lg:flex lg:flex-col lg:justify-center lg:py-12">
           {/* Header row */}
           <div className="flex flex-col gap-4 border-b border-borderSubtle pb-6 sm:flex-row sm:items-end sm:justify-between">
             <div>
-              <p className="text-2xs font-semibold uppercase tracking-[0.2em] text-brand">
-                How It Works
-              </p>
-              <h2
-                id="how-title"
-                className="mt-2 font-serif text-headline font-semibold tracking-tight text-ink"
-              >
-                From shell to{" "}
-                <span className="italic font-normal text-brand">core mastery.</span>
+              <p className="text-2xs font-semibold uppercase tracking-[0.2em] text-brand">How It Works</p>
+              <h2 id="how-title" className="mt-2 font-serif text-headline font-semibold tracking-tight text-ink">
+                From shell to <span className="font-normal italic text-brand">core mastery.</span>
               </h2>
             </div>
 
@@ -155,9 +141,7 @@ export function HowItWorks() {
                   onClick={() => handleSelectStep(idx)}
                   className={cn(
                     "rounded-md px-3 py-1.5 text-xs font-medium transition-colors duration-150",
-                    activeStep === idx
-                      ? "bg-brand text-white"
-                      : "text-inkMuted hover:bg-blush hover:text-ink"
+                    activeStep === idx ? "bg-brand text-white" : "text-inkMuted hover:bg-blush hover:text-ink"
                   )}
                 >
                   <span className="mr-1 opacity-75">{s.num}</span>
@@ -174,7 +158,7 @@ export function HowItWorks() {
               {/* Vertical track line */}
               <div
                 aria-hidden="true"
-                className="absolute top-4 bottom-4 left-[15px] hidden w-[2px] bg-borderSubtle lg:block"
+                className="absolute bottom-4 left-[15px] top-4 hidden w-[2px] bg-borderSubtle lg:block"
               >
                 <div
                   ref={railFillRef}
@@ -192,7 +176,7 @@ export function HowItWorks() {
                       <span
                         aria-hidden="true"
                         className={cn(
-                          "absolute top-5 left-[9px] hidden h-3.5 w-3.5 rounded-full border-2 transition-all duration-200 lg:block",
+                          "absolute left-[9px] top-5 hidden h-3.5 w-3.5 rounded-full border-2 transition-all duration-200 lg:block",
                           isActive
                             ? "scale-110 border-brand bg-brand shadow-[0_0_0_4px_rgba(138,31,24,0.14)]"
                             : "border-borderSubtle bg-surface"
@@ -218,11 +202,9 @@ export function HowItWorks() {
                           >
                             {s.num} · {s.tag}
                           </span>
-                          <span className="text-2xs text-paperDim tabular-nums">{s.metric}</span>
+                          <span className="text-2xs tabular-nums text-paperDim">{s.metric}</span>
                         </div>
-                        <h3 className="mt-1 font-serif text-lg font-semibold text-ink">
-                          {s.title}
-                        </h3>
+                        <h3 className="mt-1 font-serif text-lg font-semibold text-ink">{s.title}</h3>
                         {isActive && (
                           <div className="mt-2 space-y-2.5">
                             <p className="text-caption leading-relaxed text-inkMuted">{s.body}</p>
@@ -270,12 +252,8 @@ export function HowItWorks() {
                   {activeStep === 0 && (
                     <div className="space-y-4">
                       <div className="flex items-baseline justify-between">
-                        <h4 className="font-serif text-xl font-semibold text-ink">
-                          Grade 10 &amp; 11 STEM Track
-                        </h4>
-                        <span className="text-xs text-paperDim">
-                          {metrics.publishedSubjects} open now
-                        </span>
+                        <h4 className="font-serif text-xl font-semibold text-ink">Grade 10 &amp; 11 STEM Track</h4>
+                        <span className="text-xs text-paperDim">{metrics.publishedSubjects} open now</span>
                       </div>
                       <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
                         {PREVIEW_SUBJECTS.map((subj) => (
@@ -289,19 +267,12 @@ export function HowItWorks() {
                             )}
                           >
                             <div className="flex items-center justify-between">
-                              <span className="font-mono text-2xs font-semibold text-brand">
-                                {subj.code}
-                              </span>
+                              <span className="font-mono text-2xs font-semibold text-brand">{subj.code}</span>
                               <span
-                                className={cn(
-                                  "h-2 w-2 rounded-full",
-                                  subj.active ? "bg-sage" : "bg-borderSubtle"
-                                )}
+                                className={cn("h-2 w-2 rounded-full", subj.active ? "bg-sage" : "bg-borderSubtle")}
                               />
                             </div>
-                            <p className="mt-3 font-serif text-base font-semibold text-ink">
-                              {subj.name}
-                            </p>
+                            <p className="mt-3 font-serif text-base font-semibold text-ink">{subj.name}</p>
                             <p className="mt-0.5 text-2xs text-paperDim">{subj.units}</p>
                           </div>
                         ))}
@@ -331,9 +302,7 @@ export function HowItWorks() {
                             key={lo.code}
                             className={cn(
                               "flex items-center justify-between gap-3 rounded-xl border bg-surface px-4 py-3",
-                              lo.status === "active"
-                                ? "border-brand shadow-xs"
-                                : "border-borderSubtle"
+                              lo.status === "active" ? "shadow-xs border-brand" : "border-borderSubtle"
                             )}
                           >
                             <div className="flex items-center gap-3">
@@ -352,11 +321,7 @@ export function HowItWorks() {
                               <span className="text-sm font-medium text-ink">{lo.title}</span>
                             </div>
                             <span className="text-2xs font-medium text-paperDim">
-                              {lo.status === "done"
-                                ? "Mastered"
-                                : lo.status === "active"
-                                  ? "In progress"
-                                  : "Up next"}
+                              {lo.status === "done" ? "Mastered" : lo.status === "active" ? "In progress" : "Up next"}
                             </span>
                           </div>
                         ))}
@@ -376,17 +341,13 @@ export function HowItWorks() {
                         </span>
                       </div>
                       <div className="rounded-xl border border-borderSubtle bg-surface p-5">
-                        <h4 className="font-serif text-xl font-semibold text-ink">
-                          Conservation of Angular Momentum
-                        </h4>
+                        <h4 className="font-serif text-xl font-semibold text-ink">Conservation of Angular Momentum</h4>
                         <p className="mt-2 text-caption leading-relaxed text-inkMuted">
-                          Whenever net external torque on a rigid system vanishes (Στ = 0),
-                          angular momentum remains invariant across shape or radius changes.
+                          Whenever net external torque on a rigid system vanishes (Στ = 0), angular momentum remains
+                          invariant across shape or radius changes.
                         </p>
                         <div className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-lg border border-borderSubtle bg-paper px-4 py-3">
-                          <code className="font-mono text-sm font-semibold text-ink">
-                            L = I₁ω₁ = I₂ω₂
-                          </code>
+                          <code className="font-mono text-sm font-semibold text-ink">L = I₁ω₁ = I₂ω₂</code>
                           <span className="inline-flex items-center gap-1.5 text-2xs font-medium text-sage">
                             <Icon name="document" size={3.5} />
                             Formula Sheet (PDF)
@@ -418,8 +379,8 @@ export function HowItWorks() {
                           <span className="font-medium text-sage">Verified Correct</span>
                         </div>
                         <p className="mt-2.5 text-sm font-medium text-ink">
-                          Cutting rotational inertia I in half with zero external torque causes
-                          angular speed ω to double.
+                          Cutting rotational inertia I in half with zero external torque causes angular speed ω to
+                          double.
                         </p>
                         <div className="mt-4 rounded-lg border border-sage/30 bg-sageBg/60 px-4 py-3 text-xs leading-relaxed text-ink">
                           <span className="font-semibold text-sage">Worked step: </span>

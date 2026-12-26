@@ -43,19 +43,13 @@ export function MeetOurBoard() {
       <div className="mx-auto max-w-page">
         <div className="mb-14 flex flex-col items-start justify-between gap-4 border-b border-borderSubtle pb-6 sm:flex-row sm:items-end">
           <div>
-            <p className="text-2xs font-semibold uppercase tracking-[0.2em] text-brand">
-              The People Behind Nutshell
-            </p>
-            <h2
-              id="board-title"
-              className="mt-2 font-serif text-headline font-semibold tracking-tight text-ink"
-            >
-              Meet our <span className="italic font-normal text-brand">board.</span>
+            <p className="text-2xs font-semibold uppercase tracking-[0.2em] text-brand">The People Behind Nutshell</p>
+            <h2 id="board-title" className="mt-2 font-serif text-headline font-semibold tracking-tight text-ink">
+              Meet our <span className="font-normal italic text-brand">board.</span>
             </h2>
           </div>
           <p className="max-w-md text-caption leading-relaxed text-inkMuted">
-            Built by Egyptian STEM students dedicated to making every learning objective clear,
-            visual, and exam-ready.
+            Built by Egyptian STEM students dedicated to making every learning objective clear, visual, and exam-ready.
           </p>
         </div>
 
@@ -64,7 +58,7 @@ export function MeetOurBoard() {
             <article
               key={member.name}
               data-reveal
-              className="group overflow-hidden rounded-2xl border border-borderSubtle bg-surface shadow-xs transition-all duration-300 hover:-translate-y-1 hover:border-brand/60 hover:shadow-card"
+              className="shadow-xs group overflow-hidden rounded-2xl border border-borderSubtle bg-surface transition-all duration-300 hover:-translate-y-1 hover:border-brand/60 hover:shadow-card"
             >
               <div className="relative aspect-[4/5] overflow-hidden bg-blush">
                 <Image
@@ -77,12 +71,8 @@ export function MeetOurBoard() {
               </div>
 
               <div className="border-t border-borderSubtle p-4 sm:p-5">
-                <p className="text-2xs font-semibold uppercase tracking-[0.16em] text-brand">
-                  {member.position}
-                </p>
-                <h3 className="mt-1 font-serif text-base font-semibold text-ink sm:text-lg">
-                  {member.name}
-                </h3>
+                <p className="text-2xs font-semibold uppercase tracking-[0.16em] text-brand">{member.position}</p>
+                <h3 className="mt-1 font-serif text-base font-semibold text-ink sm:text-lg">{member.name}</h3>
               </div>
             </article>
           ))}

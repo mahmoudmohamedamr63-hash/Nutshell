@@ -25,15 +25,7 @@ const CATALOG_FILTERS = [
 
 type CatalogFilter = (typeof CATALOG_FILTERS)[number]["id"];
 
-const CORE_FEATURED_ORDER = [
-  "Mathematics",
-  "Physics",
-  "Chemistry",
-  "Biology",
-  "Mechanics",
-  "Geology",
-  "Geologyy",
-];
+const CORE_FEATURED_ORDER = ["Mathematics", "Physics", "Chemistry", "Biology", "Mechanics", "Geology", "Geologyy"];
 
 const CRUISE_SPEED = 46; // px per second
 
@@ -55,10 +47,7 @@ export function Subjects() {
     return subjects.slice(0, 6);
   }, [subjects]);
 
-  const loopedReel = useMemo(
-    () => [...featuredReel, ...featuredReel],
-    [featuredReel]
-  );
+  const loopedReel = useMemo(() => [...featuredReel, ...featuredReel], [featuredReel]);
 
   const filteredDirectory = useMemo(() => {
     return subjects.filter((s) => {
@@ -74,8 +63,7 @@ export function Subjects() {
     if (featuredReel.length === 0) return;
 
     const prefersReduced =
-      typeof window !== "undefined" &&
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (prefersReduced) return;
 
     let rafId = 0;
@@ -130,14 +118,16 @@ export function Subjects() {
       <div className="relative overflow-hidden py-20 md:py-28">
         <div className="flex flex-col justify-center gap-8 md:flex-row md:items-center md:gap-0">
           <div className="relative z-10 shrink-0 px-5 sm:px-8 md:w-[32vw] md:pl-[5vw] md:pr-8">
-            <p className="text-2xs font-semibold uppercase tracking-[0.2em] text-brandSoft">
-              {reelLabel}
-            </p>
-            <h2 id="subjects-reel-title" className="mt-2 font-serif text-headline font-semibold tracking-tight text-ink">
+            <p className="text-2xs font-semibold uppercase tracking-[0.2em] text-brandSoft">{reelLabel}</p>
+            <h2
+              id="subjects-reel-title"
+              className="mt-2 font-serif text-headline font-semibold tracking-tight text-ink"
+            >
               Core STEM Subjects.
             </h2>
             <p className="mt-3 max-w-xs text-caption leading-relaxed text-paperDim">
-              Each course opens directly into its canonical learning objectives, concept lectures, and timed assessments.
+              Each course opens directly into its canonical learning objectives, concept lectures, and timed
+              assessments.
             </p>
 
             <div
@@ -185,10 +175,7 @@ export function Subjects() {
               isHoveredRef.current = false;
             }}
           >
-            <ol
-              ref={trackRef}
-              className="flex w-max gap-5 pl-5 will-change-transform sm:pl-8 md:gap-7 md:pl-2"
-            >
+            <ol ref={trackRef} className="flex w-max gap-5 pl-5 will-change-transform sm:pl-8 md:gap-7 md:pl-2">
               {loopedReel.map((entry, i) => (
                 <li
                   key={`${entry.id}-${i}`}
@@ -223,9 +210,7 @@ export function Subjects() {
                         <span className="block truncate font-serif text-lg font-semibold tracking-tight text-ink transition-colors duration-200 group-hover:text-brand">
                           {entry.name}
                         </span>
-                        <span className="mt-0.5 block truncate text-xs text-inkMuted">
-                          {entry.featuredLoTitle}
-                        </span>
+                        <span className="mt-0.5 block truncate text-xs text-inkMuted">{entry.featuredLoTitle}</span>
                       </div>
                       <div className="flex shrink-0 flex-col items-end gap-1.5">
                         <span className="font-mono text-2xs tabular-nums text-paperDim">

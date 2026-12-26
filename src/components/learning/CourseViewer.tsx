@@ -19,11 +19,7 @@ import { apiRequest } from "@/lib/api";
 import { findExam, getExamQuestions } from "@/lib/mock/assessments";
 import type { Course } from "@/lib/mock/courses";
 import { CURRENT_USER } from "@/lib/mock/user";
-import {
-  structuredReadingToMarkdown,
-  type ConceptResource,
-  type LearningOutcomeRecord,
-} from "@/lib/models";
+import { structuredReadingToMarkdown, type ConceptResource, type LearningOutcomeRecord } from "@/lib/models";
 import { assessmentHref, ROUTES } from "@/lib/routes";
 import { getSubjectAsset } from "@/lib/subjectAssets";
 import { cn } from "@/lib/utils";
@@ -295,13 +291,14 @@ export function CourseViewer({ subjectName, subjectSlug, course, onSelectObjecti
           </aside>
         )}
 
-        <main id="main-content" ref={mainRef} className="relative min-w-0 flex-1 overflow-y-auto bg-cream text-paperInk">
+        <main
+          id="main-content"
+          ref={mainRef}
+          className="relative min-w-0 flex-1 overflow-y-auto bg-cream text-paperInk"
+        >
           {/* Thin Reading Progress Bar pinned at the top of the reading container */}
           <div className="sticky top-0 z-20 h-1 w-full bg-paperInk/5" aria-hidden="true">
-            <div
-              className="h-full bg-brand transition-[width] duration-150"
-              style={{ width: `${readingProgress}%` }}
-            />
+            <div className="h-full bg-brand transition-[width] duration-150" style={{ width: `${readingProgress}%` }} />
           </div>
 
           {isFocusMode && (
@@ -354,9 +351,7 @@ export function CourseViewer({ subjectName, subjectSlug, course, onSelectObjecti
             {/* Structured Academic Reading + Scientific Diagram */}
             <div className="grid gap-10 xl:grid-cols-[1fr_320px]">
               <article aria-label="Concept reading">
-                <p className="mb-3 text-2xs font-semibold tracking-normal text-paperDim">
-                  Structured Concept Reading
-                </p>
+                <p className="mb-3 text-2xs font-semibold tracking-normal text-paperDim">Structured Concept Reading</p>
                 <MarkdownRenderer content={markdownContent} />
               </article>
 
@@ -376,10 +371,7 @@ export function CourseViewer({ subjectName, subjectSlug, course, onSelectObjecti
                   <div className="rounded-xl border border-paperInk/10 bg-creamDeep p-5">
                     <div className="mb-3 flex items-center justify-between">
                       <h2 className="text-sm font-semibold text-paperInk">Supporting PDF resources</h2>
-                      <Link
-                        href={ROUTES.resources}
-                        className="text-2xs font-medium text-brandHover hover:underline"
-                      >
+                      <Link href={ROUTES.resources} className="text-2xs font-medium text-brandHover hover:underline">
                         All resources
                       </Link>
                     </div>
