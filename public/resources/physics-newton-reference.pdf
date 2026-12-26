@@ -1,0 +1,56 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 4 0 R >> >> /Contents 5 0 R >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+5 0 obj
+<< /Length 927 >>
+stream
+BT
+/F1 18 Tf
+54 740 Td
+(Nutshell STEM Reference Sheet ? Physics (LO 1.2)) Tj
+/F1 11 Tf
+0 -22 Td
+(Newton's Laws of Motion & Free-Body Equilibrium) Tj
+0 -14 Td
+(__________________________________________________________________________) Tj
+/F1 10 Tf
+0 -18 Td
+(1. First Law \(Inertia\): Sigma F = 0  <=>  v = constant \(a = 0 m/s^2\).) Tj
+0 -18 Td
+(2. Second Law: Sigma F = m * a, where 1 N = 1 kg * m/s^2.) Tj
+0 -18 Td
+(3. Force Resolution at Angle theta: F_x = F * cos\(theta\), F_y = F * sin\(theta\).) Tj
+0 -18 Td
+(4. Inclined Plane \(angle alpha\): Weight along slope = m * g * sin\(alpha\); Normal = m * g * cos\(alpha\).) Tj
+0 -18 Td
+(5. Third Law: F_AB = -F_BA \(Equal magnitude, opposite direction, acting on distinct bodies\).) Tj
+0 -18 Td
+(Worked Check: A 5 kg block pulled by 20 N at 30 deg on a frictionless horizontal plane:) Tj
+0 -18 Td
+(   F_x = 20 * cos\(30 deg\) = 17.32 N  =>  a = 17.32 / 5 = 3.46 m/s^2.) Tj
+ET
+endstream
+endobj
+xref
+0 6
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000241 00000 n 
+0000000311 00000 n 
+trailer
+<< /Size 6 /Root 1 0 R >>
+startxref
+1289
+%%EOF

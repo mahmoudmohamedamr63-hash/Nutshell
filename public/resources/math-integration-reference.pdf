@@ -1,0 +1,52 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 4 0 R >> >> /Contents 5 0 R >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+5 0 obj
+<< /Length 824 >>
+stream
+BT
+/F1 18 Tf
+54 740 Td
+(Nutshell STEM Reference Sheet ? Mathematics (LO 3.4)) Tj
+/F1 11 Tf
+0 -22 Td
+(Integration Techniques & Fundamental Theorem of Calculus) Tj
+0 -14 Td
+(__________________________________________________________________________) Tj
+/F1 10 Tf
+0 -18 Td
+(1. u-Substitution: Integral f\(g\(x\)\) * g'\(x\) dx = Integral f\(u\) du, where u = g\(x\).) Tj
+0 -18 Td
+(2. Integration by Parts: Integral u dv = u * v - Integral v du \(LIATE priority for choosing u\).) Tj
+0 -18 Td
+(3. Partial Fractions: 1 / \(x^2 - a^2\) = \(1 / 2a\) * [1/\(x - a\) - 1/\(x + a\)].) Tj
+0 -18 Td
+(4. Trigonometric Substitutions: sqrt\(a^2 - x^2\) -> x = a*sin\(theta\); sqrt\(a^2 + x^2\) -> x = a*tan\(theta\).) Tj
+0 -18 Td
+(5. Fundamental Theorem of Calculus: Integral_a^b f\(x\) dx = F\(b\) - F\(a\), where F'\(x\) = f\(x\).) Tj
+ET
+endstream
+endobj
+xref
+0 6
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000241 00000 n 
+0000000311 00000 n 
+trailer
+<< /Size 6 /Root 1 0 R >>
+startxref
+1186
+%%EOF

@@ -1,0 +1,4 @@
+# Text files are stored and checked out with LF on every OS, so Prettier does not report Windows line endings.
+* text=auto eol=lf
+
+frontend.zip filter=lfs diff=lfs merge=lfs -text
